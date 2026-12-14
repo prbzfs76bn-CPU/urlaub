@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tourenplaner</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Touren">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1f6b3a">
+<link rel="icon" type="image/png" href="t-fav.png">
+<link rel="apple-touch-icon" href="t-touch.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#1f6b3a;color:#fff;font:18px/1.4 Arial,Helvetica,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+img{width:120px;height:120px;border-radius:26px}
+h1{margin:0;font-size:30px}
+a{display:block;background:#fff;color:#1f6b3a;font-weight:700;font-size:20px;text-decoration:none;padding:16px 28px;border-radius:12px}
+p{margin:0;max-width:340px;font-size:15px;opacity:.9}
+</style>
+</head>
+<body>
+<main>
+<img src="t-touch.png" alt="">
+<h1>Tourenplaner</h1>
+<a id="go" href="https://script.google.com/macros/s/AKfycbw5zRhMXTfx977hpE5HkeROawdFEmR06gjenypVTc5K_DXWnMqaWFdlj3zxbq-g1_uF/exec">Tourenplaner öffnen</a>
+<p id="tip">Als App aufs iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
+</main>
+<script>
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){location.replace(document.getElementById('go').href)}
+</script>
+</body>
+</html>

@@ -72,6 +72,9 @@ final class KlickTests: XCTestCase {
         tippe(app.secureTextFields.element(boundBy: 0), "test1234")
         tippe(app.secureTextFields.element(boundBy: 1), "test1234")
         app.buttons["Benutzer anlegen und starten"].click()
+        // Das Passwort wird absichtlich langsam geprüft (in der Testversion noch langsamer)
+        let weg = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.secureTextFields.firstMatch)
+        wait(for: [weg], timeout: 180)
         seiteIst("Mein digitaler Aufräumer", "01-uebersicht")
 
         // Ordner freigeben

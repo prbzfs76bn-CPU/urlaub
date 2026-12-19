@@ -108,7 +108,9 @@ jobs:
           status=$?
           grep -E "error:|Test Case|failed|passed|XCTAssert" klicktest.log | tail -n 60
           tail -n 20 klicktest.log
-          mkdir -p bilder && cp -R /tmp/aufraeumer-klicktest bilder/klicktest 2>/dev/null
+          mkdir -p bilder/klicktest
+          xcrun xcresulttool export attachments --path build-klick/Logs/Test/*.xcresult --output-path bilder/klicktest > /dev/null 2>&1 || true
+          ls bilder/klicktest | head -30
           cp klicktest.log bilder/ 2>/dev/null
           exit $status
       - name: Mac-App ausprobieren

@@ -1,0 +1,50 @@
+# Xcode-Projektbeschreibung (XcodeGen). Das .xcodeproj wird daraus erzeugt: `xcodegen generate`
+name: MeinDigitalerAufraeumer
+options:
+  bundleIdPrefix: de.adh24
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: de
+packages:
+  AufraeumerKern:
+    path: Kern
+targets:
+  MeinDigitalerAufraeumer:
+    type: application
+    platform: macOS
+    sources: [MacApp]
+    dependencies:
+      - package: AufraeumerKern
+    scheme: {}
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleName: Mein digitaler Aufräumer
+        CFBundleDisplayName: Mein digitaler Aufräumer
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: de
+        LSMinimumSystemVersion: "13.0"
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "Privat – nur zum eigenen Gebrauch"
+        NSDesktopFolderUsageDescription: Der Aufräumer untersucht den Schreibtisch und schlägt eine Ordnung vor. Ohne deine Bestätigung wird nichts verändert.
+        NSDocumentsFolderUsageDescription: Der Aufräumer untersucht den Ordner Dokumente und legt dort auf Wunsch die aufgeräumte Struktur an.
+        NSDownloadsFolderUsageDescription: Der Aufräumer untersucht Downloads und schlägt eine Ordnung vor. Ohne deine Bestätigung wird nichts verändert.
+        NSRemovableVolumesUsageDescription: Der Aufräumer untersucht freigegebene Ordner auf externen Laufwerken.
+        NSNetworkVolumesUsageDescription: Der Aufräumer untersucht freigegebene Ordner auf Netzlaufwerken.
+        NSPhotoLibraryUsageDescription: Der Aufräumer sucht doppelte und ähnliche Fotos und schlägt Alben vor. Fotos werden nie gelöscht oder verändert.
+    settings:
+      base:
+        PRODUCT_NAME: Mein digitaler Aufräumer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_MODULE_NAME: Aufraeumer
+        EXECUTABLE_NAME: MeinDigitalerAufraeumer
+        PRODUCT_BUNDLE_IDENTIFIER: de.adh24.aufraeumer
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        COMBINE_HIDPI_IMAGES: YES

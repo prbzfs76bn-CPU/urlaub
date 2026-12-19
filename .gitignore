@@ -1,0 +1,10 @@
+node_modules/
+legacy/app/dist/
+legacy/app/.expo/
+legacy/app/ios/
+legacy/app/android/
+.build/
+.swiftpm/
+*.xcodeproj/
+DerivedData/
+build/

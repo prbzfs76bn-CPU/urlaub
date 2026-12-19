@@ -1,0 +1,68 @@
+name: Mac-App bauen und testen
+
+on:
+  push:
+    branches: [main, aufraeumer-app]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # Günstig: Kern-Tests unter Linux (zählen im Gratis-Kontingent einfach statt zehnfach)
+  kern-linux:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update -qq && apt-get install -y -qq unzip
+      - name: Kern testen
+        run: swift test --package-path Kern
+
+  mac-app:
+    needs: kern-linux
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kern auf dem Mac testen
+        run: swift test --package-path Kern
+      - name: Xcode-Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: App bauen
+        run: |
+          set +e
+          xcodebuild -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer \
+            -configuration Release -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > xcodebuild.log 2>&1
+          status=$?
+          grep -E "error:" xcodebuild.log | sort -u | head -80
+          tail -n 15 xcodebuild.log
+          exit $status
+      - name: Signieren (ad hoc) und verpacken
+        run: |
+          # codesign stürzt bei Umlauten im Pfad ab: unter einfachem Namen signieren, danach umbenennen
+          rm -rf /tmp/paket && mkdir -p /tmp/paket
+          ditto "build/Build/Products/Release/Mein digitaler Aufräumer.app" /tmp/paket/Aufraeumer.app
+          codesign --force --sign - --timestamp=none /tmp/paket/Aufraeumer.app
+          codesign --verify --strict --verbose=2 /tmp/paket/Aufraeumer.app
+          mkdir -p /tmp/paket/aus
+          ditto /tmp/paket/Aufraeumer.app "/tmp/paket/aus/Mein digitaler Aufräumer.app"
+          codesign --verify --strict "/tmp/paket/aus/Mein digitaler Aufräumer.app"
+          ditto -c -k --sequesterRsrc --keepParent "/tmp/paket/aus/Mein digitaler Aufräumer.app" Mein-digitaler-Aufraeumer.zip
+          ls -la Mein-digitaler-Aufraeumer.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mein-digitaler-Aufraeumer
+          path: Mein-digitaler-Aufraeumer.zip
+      - name: Als Download bereitstellen (Seite „Releases“)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/aufraeumer-app'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete aufraeumer --yes --cleanup-tag || true
+          gh release create aufraeumer Mein-digitaler-Aufraeumer.zip --target "${{ github.sha }}" \
+            --title "Mein digitaler Aufräumer – aktuelle Version" --prerelease \
+            --notes "Anleitung: https://urlaub.adh24.de/aufraeumer/"

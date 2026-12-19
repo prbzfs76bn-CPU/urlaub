@@ -28,7 +28,10 @@ struct SpeicherAnsicht: View {
                     } label: { Label(s.untersucht ? "Neu untersuchen" : "Speicher untersuchen", systemImage: "internaldrive") }
                         .buttonStyle(GrosseSchaltflaeche())
                         .disabled(s.laeuft)
-                    if s.laeuft { ProgressView().padding(.leading, 12) }
+                    if s.laeuft {
+                        ProgressView().padding(.leading, 12)
+                        Text("Das kann auf einem vollen Mac einige Minuten dauern.").foregroundStyle(Farbe.textLeise)
+                    }
                 }
                 if s.untersucht {
                     ordnerKarte

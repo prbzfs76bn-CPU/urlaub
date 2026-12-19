@@ -60,7 +60,7 @@ public enum Speicher {
     }
 
     /// Temporäre Dateien (Caches): nur zur Anzeige. Bereinigen macht macOS bei Bedarf selbst.
-    public static func caches(home: URL = FileManager.default.homeDirectoryForCurrentUser, abbrechen: () -> Bool = { false }) -> [OrdnerGroesse] {
+    public static func caches(home: URL = Geraet.home, abbrechen: () -> Bool = { false }) -> [OrdnerGroesse] {
         groessteUnterordner(in: home.appendingPathComponent("Library/Caches"), abbrechen: abbrechen)
     }
 }
@@ -136,7 +136,7 @@ public enum Programme {
 
     /// Deinstallation vorbereiten: das Programm und seine Reste, die tatsächlich vorhanden sind.
     /// Gesucht wird nur nach dem exakten Bundle-Namen (z. B. com.firma.app) oder dem exakten Programmnamen.
-    public static func reste(von p: Programm, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> [URL] {
+    public static func reste(von p: Programm, home: URL = Geraet.home) -> [URL] {
         let fm = FileManager.default
         var namen: [String] = []
         if let b = p.bundleId, !b.isEmpty {
@@ -155,7 +155,7 @@ public enum Programme {
     }
 
     /// Darf dieser Pfad als Programmrest in den Papierkorb? Nur direkte Einträge der bekannten Rest-Orte.
-    public static func istErlaubterRest(_ url: URL, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> Bool {
+    public static func istErlaubterRest(_ url: URL, home: URL = Geraet.home) -> Bool {
         let eltern = url.deletingLastPathComponent().standardizedFileURL.path
         return restOrte.contains { home.appendingPathComponent($0).standardizedFileURL.path == eltern }
     }

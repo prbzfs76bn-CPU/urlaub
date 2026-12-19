@@ -2,7 +2,7 @@ name: Mac-App bauen und testen
 
 on:
   push:
-    branches: [main, aufraeumer-app]
+    branches: [aufraeumer-app]
   pull_request:
   workflow_dispatch:
 
@@ -41,6 +41,16 @@ jobs:
           grep -E "error:" xcodebuild.log | sort -u | head -80
           tail -n 15 xcodebuild.log
           exit $status
+      - name: iPhone-App bauen (ohne Signatur, nur Prüfung)
+        run: |
+          set +e
+          xcodebuild -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumerIPhone \
+            -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build-ios \
+            CODE_SIGNING_ALLOWED=NO build > xcodebuild-ios.log 2>&1
+          status=$?
+          grep -E "error:" xcodebuild-ios.log | sort -u | head -80
+          tail -n 5 xcodebuild-ios.log
+          exit $status
       - name: Signieren (ad hoc) und verpacken
         run: |
           # codesign stürzt bei Umlauten im Pfad ab: unter einfachem Namen signieren, danach umbenennen
@@ -58,7 +68,7 @@ jobs:
           name: Mein-digitaler-Aufraeumer
           path: Mein-digitaler-Aufraeumer.zip
       - name: Als Download bereitstellen (Seite „Releases“)
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/aufraeumer-app'
+        if: github.ref == 'refs/heads/aufraeumer-app'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -66,3 +76,44 @@ jobs:
           gh release create aufraeumer Mein-digitaler-Aufraeumer.zip --target "${{ github.sha }}" \
             --title "Mein digitaler Aufräumer – aktuelle Version" --prerelease \
             --notes "Anleitung: https://urlaub.adh24.de/aufraeumer/"
+
+  # Gesamttest: beide Apps mit Beispieldaten starten und Bildschirmfotos machen
+  # Läuft nur auf Knopfdruck (Actions › „Run workflow“), weil es viele Mac-Minuten kostet.
+  oberflaeche:
+    needs: mac-app
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode-Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Testversionen bauen
+        run: |
+          set -o pipefail
+          xcodebuild -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer \
+            -configuration Debug -derivedDataPath build-debug CODE_SIGN_IDENTITY=- build 2>&1 | grep -E "error:|BUILD" || true
+          xcodebuild -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumerIPhone \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build-sim CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual build 2>&1 | grep -E "error:|BUILD" || true
+      - name: Mac-App ausprobieren
+        run: Oberflaechentest/mac.sh
+      - name: iPhone-App im Simulator ausprobieren
+        if: always()
+        run: Oberflaechentest/iphone.sh
+      - name: Bildschirmfotos im Zweig „bildschirmfotos“ ablegen
+        if: always()
+        run: |
+          cd bilder
+          git init -q -b aufraeumer-bildschirmfotos
+          git -c user.name=Testlauf -c user.email=noreply@github.com add -A
+          git -c user.name=Testlauf -c user.email=noreply@github.com commit -qm "Bildschirmfotos ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aufraeumer-bildschirmfotos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bildschirmfotos
+          path: bilder

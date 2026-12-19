@@ -36,7 +36,7 @@ public enum Schutz {
     static let icloudDrive = "Library/Mobile Documents/com~apple~CloudDocs"
 
     /// Darf an diesem Ort etwas verschoben werden?
-    public static func istGeschuetzt(_ url: URL, home: URL = FileManager.default.homeDirectoryForCurrentUser, wurzeln: [String] = gesperrteWurzeln) -> Bool {
+    public static func istGeschuetzt(_ url: URL, home: URL = Geraet.home, wurzeln: [String] = gesperrteWurzeln) -> Bool {
         let p = url.standardizedFileURL.path
         if wurzeln.contains(where: { p == $0 || p.hasPrefix($0 + "/") }) { return true }
         let homeP = home.standardizedFileURL.path
@@ -57,7 +57,7 @@ public struct Dateisuche: Sendable {
     /// Gesperrte Systemorte. Nur Tests verwenden etwas anderes (Temp-Ordner liegen auf dem Mac unter /private).
     public var gesperrteWurzeln: [String]
 
-    public init(maxTiefe: Int = 8, zielOrdner: URL? = nil, home: URL = FileManager.default.homeDirectoryForCurrentUser, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln) {
+    public init(maxTiefe: Int = 8, zielOrdner: URL? = nil, home: URL = Geraet.home, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln) {
         self.maxTiefe = maxTiefe
         self.zielOrdner = zielOrdner
         self.home = home
@@ -125,4 +125,10 @@ public struct Ordneranalyse: Sendable, Identifiable {
             if groessteDateien.count > maxGroesste { groessteDateien.removeLast() }
         }
     }
+}
+
+/// Gerätebezogenes (läuft auf Mac, iPhone und Linux).
+public enum Geraet {
+    /// Benutzerordner. Auf dem iPhone ist das der Ordner der App.
+    public static var home: URL { URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true) }
 }

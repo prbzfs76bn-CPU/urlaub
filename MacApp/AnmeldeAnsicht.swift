@@ -6,6 +6,7 @@ import SwiftUI
 struct Wurzelansicht: View {
     @EnvironmentObject var z: AppZustand
     @EnvironmentObject var b: BenutzerZustand
+    @EnvironmentObject var s: SpeicherZustand
 
     var body: some View {
         Group {
@@ -18,67 +19,45 @@ struct Wurzelansicht: View {
             }
         }
         .background(Farbe.hintergrund)
+        #if DEBUG
+        .task { await demoAblauf() }
+        #endif
     }
-}
 
-/// Eingabefeld im App-Stil: groß und gut lesbar.
-struct Eingabefeld: View {
-    let titel: String
-    @Binding var text: String
-    var geheim = false
-    var hinweis: String?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(titel).font(.system(size: 14, weight: .semibold)).foregroundStyle(Farbe.textLeise)
-            Group {
-                if geheim { SecureField("", text: $text) } else { TextField("", text: $text) }
-            }
-            .textFieldStyle(.plain)
-            .font(.system(size: 17))
-            .padding(12)
-            .background(RoundedRectangle(cornerRadius: 10).fill(Farbe.flaecheHell))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Farbe.linie))
-            if let hinweis { Text(hinweis).font(.system(size: 13)).foregroundStyle(Farbe.textLeise) }
+    #if DEBUG
+    /// Nur Testversionen: zeigt eine Seite mit Beispieldaten (für automatische Bildschirmfotos).
+    func demoAblauf() async {
+        guard Demo.aktiv else { return }
+        let seite = Demo.seite
+        if seite == "einrichtung" { return }
+        z.einrichten(Demo.profil)
+        if seite == "anmeldung" {
+            _ = await b.anlegen(name: "Max", passwort: "demo1234", wiederholung: "demo1234")
+            b.abmelden()
+            return
+        }
+        await b.demoAnmelden()
+        let beispiele = AppZustand.home.appendingPathComponent("Aufraeumer-Beispiele")
+        z.zielPfad = AppZustand.home.appendingPathComponent("Aufraeumer-Ziel").path
+        z.freigeben(beispiele.path, mitUnterordnern: true)
+        switch seite {
+        case "freigaben": z.bereich = .freigaben
+        case "struktur": z.bereich = .struktur
+        case "analyse": z.analysieren(); z.bereich = .start
+        case "vorschau": z.vorschauErstellen()
+        case "speicher": z.bereich = .speicher; s.untersuche(freigaben: z.freigaben) { z.statusText = $0 }
+        case "fotos": z.bereich = .fotos
+        case "benutzer": z.bereich = .benutzer
+        case "protokoll":
+            z.vorschauErstellen()
+            while z.laeuft { try? await Task.sleep(nanoseconds: 300_000_000) }
+            z.ausfuehren()
+            while z.laeuft { try? await Task.sleep(nanoseconds: 300_000_000) }
+            z.bereich = .protokoll
+        default: z.bereich = .start
         }
     }
-}
-
-struct AnmeldeAnsicht: View {
-    @EnvironmentObject var b: BenutzerZustand
-    @State private var name = ""
-    @State private var passwort = ""
-    @State private var fehler: String?
-
-    var body: some View {
-        VStack(spacing: 22) {
-            Spacer()
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text("Mein digitaler Aufräumer").font(.system(size: 28, weight: .bold)).foregroundStyle(Farbe.text)
-            Text("Bitte melde dich an.").foregroundStyle(Farbe.textLeise)
-            VStack(spacing: 14) {
-                Eingabefeld(titel: "Name", text: $name)
-                Eingabefeld(titel: "Passwort", text: $passwort, geheim: true)
-                if let fehler { Text(fehler).foregroundStyle(Farbe.rot) }
-                Button {
-                    Task { fehler = await b.anmelden(name: name, passwort: passwort); if fehler != nil { passwort = "" } }
-                } label: {
-                    HStack { if b.pruefeGerade { ProgressView().controlSize(.small) }; Text("Anmelden") }
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(GrosseSchaltflaeche())
-                .keyboardShortcut(.defaultAction)
-                .disabled(name.isEmpty || passwort.isEmpty || b.pruefeGerade)
-            }
-            .frame(width: 360)
-            Spacer()
-            Text("Passwort vergessen? Ein anderer Benutzer kann dir unter „Benutzer & Namen“ ein neues geben.")
-                .font(.system(size: 13)).foregroundStyle(Farbe.textLeise)
-                .padding(.bottom, 20)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear { if b.liste.count == 1 { name = b.liste[0].name } }
-    }
+    #endif
 }
 
 /// Beim allerersten Start: eigene Namen eintragen und den ersten Benutzer anlegen.

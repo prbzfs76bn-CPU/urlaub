@@ -48,7 +48,7 @@ public enum Textanalyse {
         "dezember": 12, "december": 12, "dez": 12, "dec": 12,
     ]
 
-    static let kalender: Calendar = {
+    public static let kalender: Calendar = {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone.current
         return c

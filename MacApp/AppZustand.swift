@@ -23,15 +23,7 @@ struct Standardort: Identifiable {
 }
 
 enum Bereich: Hashable {
-    case start, freigaben, struktur, vorschau, protokoll, speicher, benutzer
-}
-
-/// Thread-sicherer Schalter zum Abbrechen langer Läufe.
-final class Abbruchschalter: @unchecked Sendable {
-    private let lock = NSLock()
-    private var _wert = false
-    var wert: Bool { lock.lock(); defer { lock.unlock() }; return _wert }
-    func setze(_ w: Bool) { lock.lock(); _wert = w; lock.unlock() }
+    case start, freigaben, struktur, vorschau, protokoll, speicher, benutzer, fotos
 }
 
 @MainActor
@@ -59,12 +51,7 @@ final class AppZustand: ObservableObject {
 
     static var home: URL { FileManager.default.homeDirectoryForCurrentUser }
 
-    /// Hier speichert die App Einstellungen, Benutzer und Protokoll – nur auf diesem Mac.
-    static var appOrdnerURL: URL {
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? home.appendingPathComponent("Library/Application Support")
-        return support.appendingPathComponent("Mein digitaler Aufräumer", isDirectory: true)
-    }
+    static var appOrdnerURL: URL { Ablage.appOrdner }
 
     init() {
         let fm = FileManager.default
@@ -110,6 +97,9 @@ final class AppZustand: ObservableObject {
     var zielURL: URL { URL(fileURLWithPath: zielPfad, isDirectory: true) }
 
     static var icloudDrive: URL { home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true) }
+    /// Hierhin legt man auf dem iPhone Dateien („In Dateien sichern“), die der Mac einsortieren soll.
+    static let iphoneEingangName = "Vom iPhone"
+    static var iphoneEingang: URL { icloudDrive.appendingPathComponent(iphoneEingangName, isDirectory: true) }
     static var hatICloudDrive: Bool { FileManager.default.fileExists(atPath: icloudDrive.path) }
 
     var standardorte: [Standardort] {
@@ -124,6 +114,8 @@ final class AppZustand: ObservableObject {
         ]
         if Self.hatICloudDrive {
             orte.append(Standardort(name: "iCloud Drive", symbol: "icloud", pfad: Self.icloudDrive.path, mitUnterordnern: false))
+            orte.append(Standardort(name: "Vom iPhone (iCloud Drive › \(Self.iphoneEingangName))", symbol: "iphone.and.arrow.forward",
+                                    pfad: Self.iphoneEingang.path, mitUnterordnern: true))
         }
         return orte
     }
@@ -131,6 +123,10 @@ final class AppZustand: ObservableObject {
     func istFreigegeben(_ pfad: String) -> Bool { freigaben.contains { $0.pfad == pfad } }
 
     func freigeben(_ pfad: String, mitUnterordnern: Bool) {
+        // Den Eingangsordner für das iPhone erst anlegen, wenn er freigegeben wird.
+        if pfad == Self.iphoneEingang.path {
+            try? FileManager.default.createDirectory(at: Self.iphoneEingang, withIntermediateDirectories: true)
+        }
         freigaben.removeAll { $0.pfad == pfad }
         freigaben.append(Freigabe(pfad: pfad, mitUnterordnern: mitUnterordnern))
         speichern()

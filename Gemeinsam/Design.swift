@@ -110,7 +110,7 @@ enum Format {
 
     /// Pfad mit ~ statt /Users/name
     static func pfad(_ p: String) -> String {
-        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        let home = NSHomeDirectory()
         return p.hasPrefix(home) ? "~" + p.dropFirst(home.count) : p
     }
 }

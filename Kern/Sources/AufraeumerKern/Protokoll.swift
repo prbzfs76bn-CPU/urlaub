@@ -120,7 +120,7 @@ public struct Ausfuehrung: Sendable {
     public var gesperrteWurzeln: [String]
     public var home: URL
 
-    public init(protokoll: Protokoll, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln, home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+    public init(protokoll: Protokoll, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln, home: URL = Geraet.home) {
         self.protokoll = protokoll
         self.gesperrteWurzeln = gesperrteWurzeln
         self.home = home

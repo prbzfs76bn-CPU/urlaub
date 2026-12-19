@@ -27,6 +27,9 @@ public struct Grundtextleser: Textleser {
 
     /// Liest eine Datei aus einem ZIP-Container (Word/Excel sind ZIP-Dateien) mit dem Systemprogramm unzip.
     static func entpacke(_ url: URL, _ eintraege: String...) -> Data? {
+        #if os(iOS)
+        return nil  // Auf dem iPhone gibt es keine Hilfsprogramme; dort werden keine Office-Dateien gelesen.
+        #else
         let kandidaten = ["/usr/bin/unzip", "/usr/local/bin/unzip"]
         guard let unzip = kandidaten.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) else { return nil }
         let p = Process()
@@ -40,6 +43,7 @@ public struct Grundtextleser: Textleser {
         p.waitUntilExit()
         // Fehlt einer von mehreren Einträgen, meldet unzip einen Fehler, liefert den Rest aber trotzdem.
         return data.isEmpty ? nil : data
+        #endif
     }
 
     static func xmlText(_ data: Data?, absatz: String) -> String? {

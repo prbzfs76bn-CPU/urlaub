@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import AufraeumerKern
 import Foundation
 
@@ -16,13 +20,18 @@ final class BenutzerZustand: ObservableObject {
     private var inaktivSeit: Date?
 
     init() {
-        verwaltung = Benutzerverwaltung(datei: AppZustand.appOrdnerURL.appendingPathComponent("Benutzer.json"))
+        verwaltung = Benutzerverwaltung(datei: Ablage.appOrdner.appendingPathComponent("Benutzer.json"))
         liste = verwaltung.benutzer
         let nc = NotificationCenter.default
-        nc.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+        #if os(macOS)
+        let weg = NSApplication.didResignActiveNotification, zurueck = NSApplication.didBecomeActiveNotification
+        #else
+        let weg = UIApplication.didEnterBackgroundNotification, zurueck = UIApplication.willEnterForegroundNotification
+        #endif
+        nc.addObserver(forName: weg, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.inaktivSeit = Date() }
         }
-        nc.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+        nc.addObserver(forName: zurueck, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.pruefeSperre() }
         }
     }
@@ -83,4 +92,15 @@ final class BenutzerZustand: ObservableObject {
         liste = verwaltung.benutzer
         return fehler
     }
+
+    #if DEBUG
+    /// Nur Testversionen: Demo-Benutzer anlegen und anmelden.
+    func demoAnmelden() async {
+        if keineBenutzer {
+            _ = await anlegen(name: "Max", passwort: "demo1234", wiederholung: "demo1234")
+        } else {
+            _ = await anmelden(name: "Max", passwort: "demo1234")
+        }
+    }
+    #endif
 }

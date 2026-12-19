@@ -1,0 +1,121 @@
+import AufraeumerKern
+import Foundation
+import Photos
+
+/// Fotoprüfung (Phase 5). Untersucht nur; Alben entstehen erst nach Bestätigung. Gelöscht wird nie etwas.
+@MainActor
+final class FotoZustand: ObservableObject {
+    enum Zeitraum: String, CaseIterable, Identifiable {
+        case monate3 = "Letzte 3 Monate", jahr = "Letztes Jahr", alles = "Alle Fotos"
+        var id: String { rawValue }
+        var seit: Date? {
+            switch self {
+            case .monate3: Calendar.current.date(byAdding: .month, value: -3, to: Date())
+            case .jahr: Calendar.current.date(byAdding: .year, value: -1, to: Date())
+            case .alles: nil
+            }
+        }
+    }
+
+    @Published var zeitraum: Zeitraum = .jahr
+    @Published var erlaubt: Bool?
+    @Published var laeuft = false
+    @Published var fortschritt: Double = 0
+    @Published var status = ""
+    @Published var gruppen: [Fotogruppe] = []
+    @Published var anzahlFotos = 0
+    @Published var anzahlVideos = 0
+    /// Ausgewählte Fotos je Gruppe
+    @Published var auswahl: [String: Set<String>] = [:]
+    @Published var erledigt: Set<String> = []
+    private let abbruch = Abbruchschalter()
+
+    static let pruefAlbum = "Aufräumer – bitte prüfen"
+    static let macAlbum = "Für den Mac"
+
+    func gruppen(_ art: Fotogruppe.Art) -> [Fotogruppe] { gruppen.filter { $0.art == art && !erledigt.contains($0.id) } }
+
+    func abbrechen() { abbruch.setze(true) }
+
+    func analysieren() {
+        guard !laeuft else { return }
+        laeuft = true
+        fortschritt = 0
+        status = "Zugriff auf Fotos wird erfragt …"
+        abbruch.setze(false)
+        let seit = zeitraum.seit
+        let schalter = abbruch
+        Task {
+            let ok = await FotoLeser.erlaubnis()
+            erlaubt = ok
+            guard ok else {
+                laeuft = false
+                status = "Kein Zugriff auf Fotos. Bitte in den Systemeinstellungen unter Datenschutz › Fotos erlauben."
+                return
+            }
+            status = "Fotos werden angesehen … (es wird nichts verändert)"
+            let ergebnis = await Task.detached(priority: .userInitiated) { [weak self] () -> ([FotoInfo], Bool) in
+                let assets = FotoLeser.alleAssets(seit: seit)
+                let gesamt = assets.count
+                var infos: [FotoInfo] = []
+                infos.reserveCapacity(gesamt)
+                var abgebrochen = false
+                for i in 0..<gesamt {
+                    if schalter.wert { abgebrochen = true; break }
+                    let a = assets.object(at: i)
+                    var info = FotoLeser.info(a)
+                    if a.mediaType == .image, !info.istScreenshot {
+                        autoreleasepool {
+                            if let bild = FotoLeser.miniaturSynchron(a, kante: 256) {
+                                info.merkmale = FotoLeser.merkmale(bild)
+                                info.schaerfe = FotoLeser.schaerfe(bild)
+                            }
+                        }
+                    }
+                    infos.append(info)
+                    if i % 20 == 0 {
+                        let f = Double(i) / Double(max(gesamt, 1))
+                        let text = "\(i) von \(gesamt) Fotos angesehen …"
+                        Task { @MainActor in self?.fortschritt = f; self?.status = text }
+                    }
+                }
+                return (infos, abgebrochen)
+            }.value
+            let (infos, abgebrochen) = ergebnis
+            let gefunden = Fotoanalyse().analysiere(infos)
+            gruppen = gefunden
+            erledigt = []
+            anzahlFotos = infos.filter { !$0.istVideo }.count
+            anzahlVideos = infos.filter(\.istVideo).count
+            auswahl = Dictionary(uniqueKeysWithValues: gefunden.map { g in
+                // Vorauswahl: bei doppelt/ähnlich alle außer dem besten; Alben: alle
+                (g.id, Set(g.fotos.filter { $0 != g.bestes }))
+            })
+            laeuft = false
+            fortschritt = 1
+            status = (abgebrochen ? "Abgebrochen. " : "") +
+                "\(anzahlFotos) Fotos und \(anzahlVideos) Videos angesehen, \(gefunden.count) Vorschläge. Es wurde nichts verändert."
+        }
+    }
+
+    func istAusgewaehlt(_ g: Fotogruppe, _ id: String) -> Bool { auswahl[g.id]?.contains(id) ?? false }
+
+    func umschalten(_ g: Fotogruppe, _ id: String) {
+        var s = auswahl[g.id] ?? []
+        if s.contains(id) { s.remove(id) } else { s.insert(id) }
+        auswahl[g.id] = s
+    }
+
+    /// Legt die ausgewählten Fotos einer Gruppe in ein Album. Gibt eine Meldung zurück.
+    func inAlbum(_ g: Fotogruppe, name: String) async -> String {
+        let ids = g.fotos.filter { istAusgewaehlt(g, $0) }
+        guard !ids.isEmpty else { return "Bitte zuerst Fotos auswählen." }
+        do {
+            try await FotoLeser.album(name, ids: ids)
+            erledigt.insert(g.id)
+            return "\(ids.count) Fotos liegen jetzt im Album „\(name)“. Die Fotos selbst wurden nicht verändert."
+        } catch {
+            return "Das Album konnte nicht angelegt werden: \(error.localizedDescription)"
+        }
+    }
+}

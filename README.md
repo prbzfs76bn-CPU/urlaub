@@ -15,6 +15,10 @@ Die Namen von Verein und Firma gibst du beim ersten Start ein. Sie stehen nicht 
    - **Apple-Menü › Systemeinstellungen › Datenschutz & Sicherheit**: Ganz unten steht „Mein digitaler Aufräumer wurde blockiert“. Dort **„Dennoch öffnen“** klicken und bestätigen.
    - Danach öffnet sich die App ganz normal.
 
+## iPhone
+
+Die iPhone-App (Fotos prüfen, Alben, „Für den Mac“, Speicher) liegt im Ordner `iPhoneApp/`. Apple erlaubt Apps auf dem iPhone nur über den App Store, TestFlight (Apple-Developer-Konto, 99 €/Jahr) oder direkt aus Xcode auf einem Mac (mit kostenloser Apple-ID, dann 7 Tage gültig).
+
 ## Erster Start
 
 1. Namen von Verein und Firma eintragen.
@@ -40,5 +44,8 @@ Alles läuft **auf deinem Mac**. Es werden keine Dokumente an fremde Server gesc
 | `Kern/` | Gemeinsamer Swift-Kern für Mac und iPhone: Erkennung, Ordnerstruktur, Vorschau, Protokoll. Testen mit `swift test --package-path Kern` |
 | `MacApp/` | Mac-App (SwiftUI) |
 | `project.yml` | Xcode-Projekt (wird mit XcodeGen erzeugt) |
+| `Gemeinsam/` | Gemeinsamer Code für Mac und iPhone (Design, Anmeldung, Fotoprüfung) |
+| `iPhoneApp/` | iPhone-App |
+| `Oberflaechentest/` | Beispieldateien und Skripte für den automatischen Gesamttest mit Bildschirmfotos |
 | `.github/workflows/` | Baut und testet die App bei jeder Änderung auf einem Mac von GitHub und stellt sie unter „Releases“ bereit |
 | `legacy/` | Erste Version (Node.js + Expo). Bleibt, bis die neue App alles kann |

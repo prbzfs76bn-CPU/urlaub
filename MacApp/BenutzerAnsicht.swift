@@ -87,38 +87,3 @@ struct BenutzerAnsicht: View {
     }
 }
 
-struct PasswortBlatt: View {
-    @EnvironmentObject var b: BenutzerZustand
-    let benutzer: Benutzer
-    let fertig: () -> Void
-    @State private var neu = ""
-    @State private var wiederholung = ""
-    @State private var fehler: String?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Neues Passwort für „\(benutzer.name)“").font(.system(size: 22, weight: .bold))
-            Eingabefeld(titel: "Neues Passwort", text: $neu, geheim: true,
-                        hinweis: "Mindestens \(Benutzerverwaltung.mindestlaenge) Zeichen.")
-            Eingabefeld(titel: "Wiederholen", text: $wiederholung, geheim: true)
-            if let fehler { Text(fehler).foregroundStyle(Farbe.rot) }
-            HStack {
-                Spacer()
-                Button("Abbrechen", action: fertig).keyboardShortcut(.cancelAction)
-                Button("Speichern") {
-                    Task {
-                        fehler = await b.passwortAendern(benutzer, neu: neu, wiederholung: wiederholung)
-                        if fehler == nil { fertig() }
-                    }
-                }
-                .buttonStyle(GrosseSchaltflaeche())
-                .keyboardShortcut(.defaultAction)
-                .disabled(neu.isEmpty || b.pruefeGerade)
-            }
-        }
-        .padding(26)
-        .frame(width: 480)
-        .background(Farbe.hintergrund)
-        .foregroundStyle(Farbe.text)
-    }
-}

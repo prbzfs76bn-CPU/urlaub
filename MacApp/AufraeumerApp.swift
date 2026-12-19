@@ -6,6 +6,7 @@ struct AufraeumerApp: App {
     @StateObject private var zustand = AppZustand()
     @StateObject private var speicher = SpeicherZustand()
     @StateObject private var benutzer = BenutzerZustand()
+    @StateObject private var fotos = FotoZustand()
 
     var body: some Scene {
         WindowGroup("Mein digitaler Aufräumer") {
@@ -13,6 +14,7 @@ struct AufraeumerApp: App {
                 .environmentObject(zustand)
                 .environmentObject(speicher)
                 .environmentObject(benutzer)
+                .environmentObject(fotos)
                 .preferredColorScheme(.dark)
                 .frame(minWidth: 1050, minHeight: 680)
         }
@@ -36,6 +38,7 @@ struct Hauptansicht: View {
                     menuePunkt("Protokoll", "clock.arrow.circlepath", .protokoll)
                 }
                 Section("Mac") {
+                    menuePunkt("Fotos prüfen", "photo.on.rectangle.angled", .fotos)
                     menuePunkt("Speicher & Programme", "internaldrive", .speicher)
                 }
                 Section("Einstellungen") {
@@ -67,6 +70,7 @@ struct Hauptansicht: View {
                     case .vorschau: VorschauAnsicht()
                     case .protokoll: ProtokollAnsicht()
                     case .speicher: SpeicherAnsicht()
+                    case .fotos: FotoAnsicht()
                     case .benutzer: BenutzerAnsicht()
                     }
                 }

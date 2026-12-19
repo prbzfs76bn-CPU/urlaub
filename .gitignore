@@ -8,3 +8,4 @@ legacy/app/android/
 *.xcodeproj/
 DerivedData/
 build/
+build-ios/

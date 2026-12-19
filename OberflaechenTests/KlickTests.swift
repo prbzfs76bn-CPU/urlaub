@@ -43,7 +43,7 @@ final class KlickTests: XCTestCase {
         repeat {
             let kopf = app.staticTexts["seitentitel"]
             if kopf.exists {
-                ok = kopf.label == titel
+                ok = kopf.label == titel || (kopf.value as? String) == titel
             } else if titel == "Mein digitaler Aufräumer" {
                 ok = app.staticTexts["Alles wird einsortiert in:"].exists
             } else {

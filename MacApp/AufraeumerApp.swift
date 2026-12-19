@@ -61,7 +61,7 @@ struct Hauptansicht: View {
                 .foregroundStyle(Farbe.text)
                 .padding(14)
             }
-            .navigationSplitViewColumnWidth(min: 220, ideal: 240)
+            .navigationSplitViewColumnWidth(min: 250, ideal: 260)
         } detail: {
             VStack(spacing: 0) {
                 Group {

@@ -16,7 +16,8 @@ targets:
     sources: [MacApp, Gemeinsam]
     dependencies:
       - package: AufraeumerKern
-    scheme: {}
+    scheme:
+      testTargets: [OberflaechenTests]
     info:
       path: Support/Info.plist
       properties:
@@ -49,6 +50,24 @@ targets:
         CODE_SIGN_STYLE: Manual
         DEVELOPMENT_TEAM: ""
         COMBINE_HIDPI_IMAGES: YES
+
+  # Klick-Test: bedient die Mac-App wie ein Mensch (nur im Gesamttest)
+  OberflaechenTests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [OberflaechenTests]
+    dependencies:
+      - target: MeinDigitalerAufraeumer
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.adh24.aufraeumer.klicktest
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        TEST_TARGET_NAME: MeinDigitalerAufraeumer
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
 
   MeinDigitalerAufraeumerIPhone:
     type: application

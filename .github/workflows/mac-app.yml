@@ -99,7 +99,20 @@ jobs:
           xcodebuild -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumerIPhone \
             -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build-sim CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual build 2>&1 | grep -E "error:|BUILD" || true
+      - name: Klick-Test (bedient die Mac-App wie ein Mensch)
+        run: |
+          set +e
+          xcodebuild test -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer \
+            -destination 'platform=macOS' -derivedDataPath build-klick CODE_SIGN_IDENTITY=- \
+            -only-testing:OberflaechenTests > klicktest.log 2>&1
+          status=$?
+          grep -E "error:|Test Case|failed|passed|XCTAssert" klicktest.log | tail -n 60
+          tail -n 20 klicktest.log
+          mkdir -p bilder && cp -R /tmp/aufraeumer-klicktest bilder/klicktest 2>/dev/null
+          cp klicktest.log bilder/ 2>/dev/null
+          exit $status
       - name: Mac-App ausprobieren
+        if: always()
         run: Oberflaechentest/mac.sh
       - name: iPhone-App im Simulator ausprobieren
         if: always()

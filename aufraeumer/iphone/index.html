@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aufräumer</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aufräumer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#25292e">
+<link rel="icon" type="image/png" href="../a-fav.png">
+<link rel="apple-touch-icon" href="../a-touch.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{color-scheme:dark;--hg:#25292e;--fl:#31343a;--flh:#3c3f45;--li:#ffffff14;--tx:#f0f0f0;--le:#a8a8a8;--ak:#66adff;--gr:#61cc85;--ge:#fac754;--ro:#f56b66}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--hg);color:var(--tx);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+  main{padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 96px);max-width:720px;margin:0 auto}
+  h1{font-size:30px;margin:8px 0 4px} h2{font-size:19px;margin:0 0 10px}
+  .leise{color:var(--le)} .klein{font-size:14px}
+  .karte{background:var(--fl);border:1px solid var(--li);border-radius:16px;padding:16px 18px;margin-top:16px}
+  label{display:block;font-size:14px;font-weight:600;color:var(--le);margin:12px 0 6px}
+  input[type=text],input[type=password]{width:100%;font-size:18px;padding:13px;border-radius:10px;border:1px solid var(--li);background:var(--flh);color:var(--tx)}
+  button,.knopf{display:block;width:100%;margin-top:14px;padding:16px;border-radius:14px;border:0;background:var(--ak);color:#111;font-size:18px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+  button.rand{background:none;border:1.5px solid var(--ak);color:var(--ak)}
+  button.gelb{background:none;border:1.5px solid var(--ge);color:var(--ge)}
+  button.klein{display:inline-block;width:auto;padding:8px 12px;font-size:15px;margin:0 0 0 8px}
+  button:disabled{opacity:.4}
+  .fehler{color:var(--ro);margin-top:10px} .ok{color:var(--gr);margin-top:10px}
+  .symbol{width:84px;height:84px;border-radius:20px;display:block}
+  nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1f2226;border-top:1px solid var(--li);padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;margin:0;border-radius:0;background:none;color:var(--le);font-size:12px;font-weight:600;padding:10px 2px}
+  nav button.an{color:var(--ak)} nav span{display:block;font-size:22px;line-height:1.2}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+  .chip{flex:none;padding:9px 14px;border-radius:99px;background:var(--fl);color:var(--tx);font-size:15px;font-weight:600;border:0;width:auto;margin:0}
+  .chip.an{background:var(--ak);color:#111}
+  .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+  .bild{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--flh)}
+  .bild img{width:100%;height:100%;object-fit:cover;display:block}
+  .bild .haken{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#0006}
+  .bild.aus .haken{background:var(--ak);border-color:var(--ak)}
+  .bild.aus .haken::after{content:"✓";color:#111;font-weight:800;font-size:15px;position:absolute;left:5px;top:0}
+  .bild .stern{position:absolute;left:4px;bottom:4px;background:var(--gr);color:#111;font-size:11px;font-weight:800;padding:2px 6px;border-radius:99px}
+  .bild .zeit{position:absolute;left:0;right:0;bottom:0;font-size:10px;text-align:right;padding:2px 4px;background:linear-gradient(#0000,#000a)}
+  progress{width:100%;height:8px;margin-top:12px}
+  ol{padding-left:22px;margin:6px 0} li{margin:6px 0}
+  .zeile{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--li)}
+  .zeile:last-child{border-bottom:0}
+  .versteckt{display:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" class="versteckt">
+  <button data-reiter="fotos"><span>🖼</span>Fotos</button>
+  <button data-reiter="mac"><span>💻</span>Für den Mac</button>
+  <button data-reiter="tipps"><span>📱</span>Speicher</button>
+  <button data-reiter="benutzer"><span>👥</span>Benutzer</button>
+</nav>
+<input type="file" id="fotoWahl" accept="image/*,video/*" multiple class="versteckt">
+<input type="file" id="dateiWahl" multiple class="versteckt">
+<script>
+"use strict";
+/* Mein digitaler Aufräumer – iPhone-Version im Browser.
+   Alles läuft auf dem iPhone: keine Fotos oder Dateien werden hochgeladen. Gelöscht wird nichts. */
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SPERRE_MIN = 15;
+
+/* ---------- Benutzer (Passwort nur als Prüfwert, PBKDF2) ---------- */
+const B = {
+  liste() { try { return JSON.parse(localStorage.getItem("aufraeumer.benutzer") || "[]"); } catch { return []; } },
+  speichern(l) { localStorage.setItem("aufraeumer.benutzer", JSON.stringify(l)); },
+  b64: buf => btoa(String.fromCharCode(...new Uint8Array(buf))),
+  ab: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)),
+  async ableiten(pw, salz, runden) {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: salz, iterations: runden }, k, 256);
+  },
+  async anlegen(name, pw, pw2) {
+    name = name.trim();
+    if (!name) return "Bitte einen Namen eingeben.";
+    if (pw.length < 6) return "Das Passwort muss mindestens 6 Zeichen haben.";
+    if (pw !== pw2) return "Die beiden Passwörter stimmen nicht überein.";
+    const l = B.liste();
+    if (l.some(b => b.name.toLowerCase() === name.toLowerCase())) return "Diesen Namen gibt es schon.";
+    const salz = crypto.getRandomValues(new Uint8Array(16)), runden = 150000;
+    l.push({ name, salz: B.b64(salz), wert: B.b64(await B.ableiten(pw, salz, runden)), runden });
+    B.speichern(l);
+    return null;
+  },
+  async pruefen(name, pw) {
+    const b = B.liste().find(x => x.name.toLowerCase() === name.trim().toLowerCase());
+    const salz = b ? B.ab(b.salz) : new Uint8Array(16);
+    const w = B.b64(await B.ableiten(pw, salz, b ? b.runden : 150000));
+    return b && w === b.wert ? b.name : null;
+  },
+  async passwort(name, pw, pw2) {
+    if (pw.length < 6) return "Das Passwort muss mindestens 6 Zeichen haben.";
+    if (pw !== pw2) return "Die beiden Passwörter stimmen nicht überein.";
+    const l = B.liste(), b = l.find(x => x.name === name);
+    const salz = crypto.getRandomValues(new Uint8Array(16));
+    b.salz = B.b64(salz); b.runden = 150000; b.wert = B.b64(await B.ableiten(pw, salz, 150000));
+    B.speichern(l);
+    return null;
+  },
+  entfernen(name) {
+    const l = B.liste();
+    if (l.length < 2) return "Der letzte Benutzer kann nicht entfernt werden.";
+    B.speichern(l.filter(x => x.name !== name));
+    return null;
+  },
+  angemeldet() { return sessionStorage.getItem("aufraeumer.angemeldet"); },
+  anmelden(n) { sessionStorage.setItem("aufraeumer.angemeldet", n); },
+  abmelden() { sessionStorage.removeItem("aufraeumer.angemeldet"); zeige(); }
+};
+
+// Automatisch sperren, wenn die App 15 Minuten im Hintergrund war
+let weg = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) weg = Date.now();
+  else if (weg && Date.now() - weg > SPERRE_MIN * 60000 && B.angemeldet()) B.abmelden();
+});
+
+/* ---------- Fotoanalyse (gleiche Regeln wie in der Mac-App) ---------- */
+const F = { eintraege: [], gruppen: [], auswahl: new Set(), art: "doppelt", laeuft: false, status: "" };
+const ARTEN = {
+  doppelt: ["Doppelt", "Gleiches Bild mehrfach gespeichert. Das beste Bild ist mit ★ markiert, die anderen sind vorausgewählt."],
+  aehnlich: ["Ähnlich", "Serienbilder vom gleichen Motiv kurz hintereinander. Oft reicht eines davon."],
+  screenshots: ["Bildschirmfotos", "Bildschirmfotos werden oft nur kurz gebraucht."],
+  unscharf: ["Unscharf", "Diese Bilder wirken verwackelt oder unscharf. Bitte selbst ansehen."],
+  videos: ["Große Videos", "Videos ab 300 MB."],
+  alben: ["Albumvorschläge", "Viele Fotos an einem Tag oder Wochenende. In der Fotos-App kannst du daraus ein Album machen."]
+};
+
+function exifDatum(buf) {
+  // liest DateTimeOriginal aus JPEG-EXIF (ohne Fremdbibliothek)
+  const d = new DataView(buf);
+  if (d.byteLength < 4 || d.getUint16(0) !== 0xFFD8) return null;
+  let p = 2;
+  while (p + 4 < d.byteLength) {
+    const m = d.getUint16(p), len = d.getUint16(p + 2);
+    if (m === 0xFFE1 && d.getUint32(p + 4) === 0x45786966) {
+      const t = p + 10, le = d.getUint16(t) === 0x4949;
+      const u16 = o => d.getUint16(t + o, le), u32 = o => d.getUint32(t + o, le);
+      const lies = (ifd, tags) => {
+        const n = u16(ifd), out = {};
+        for (let i = 0; i < n; i++) { const e = ifd + 2 + i * 12, tag = u16(e); if (tags.includes(tag)) out[tag] = u32(e + 8); }
+        return out;
+      };
+      const ifd0 = lies(u32(4), [0x8769, 0x0132]);
+      let off = null;
+      if (ifd0[0x8769]) off = lies(ifd0[0x8769], [0x9003])[0x9003];
+      off = off || ifd0[0x0132];
+      if (!off) return null;
+      const s = String.fromCharCode(...new Uint8Array(buf, t + off, 19));
+      const m2 = s.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);
+      return m2 ? new Date(+m2[1], m2[2] - 1, +m2[3], +m2[4], +m2[5], +m2[6]) : null;
+    }
+    if (m === 0xFFDA) break;
+    p += 2 + len;
+  }
+  return null;
+}
+
+const leinwand = document.createElement("canvas");
+const ctx = leinwand.getContext("2d", { willReadFrequently: true });
+function grau(bild, b, h) {
+  leinwand.width = b; leinwand.height = h;
+  ctx.drawImage(bild, 0, 0, b, h);
+  const px = ctx.getImageData(0, 0, b, h).data, g = new Float32Array(b * h);
+  for (let i = 0; i < b * h; i++) g[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+  return g;
+}
+function dhash(bild) { // 64-Bit-Unterschiedshash
+  const g = grau(bild, 9, 8); const bits = [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits.push(g[y * 9 + x] < g[y * 9 + x + 1] ? 1 : 0);
+  return bits;
+}
+const hamming = (a, b) => a.reduce((s, v, i) => s + (v !== b[i]), 0);
+function schaerfe(bild) { // Varianz des Laplace-Filters auf 128×128 (wie Mac-App)
+  const k = 128, g = grau(bild, k, k); let s = 0, q = 0, n = 0;
+  for (let y = 1; y < k - 1; y++) for (let x = 1; x < k - 1; x++) {
+    const i = y * k + x, l = g[i - k] + g[i + k] + g[i - 1] + g[i + 1] - 4 * g[i];
+    s += l; q += l * l; n++;
+  }
+  const m = s / n; return q / n - m * m;
+}
+function miniatur(bild) {
+  const k = 200, r = Math.max(k / bild.width, k / bild.height);
+  leinwand.width = k; leinwand.height = k;
+  ctx.drawImage(bild, (k - bild.width * r) / 2, (k - bild.height * r) / 2, bild.width * r, bild.height * r);
+  return leinwand.toDataURL("image/jpeg", 0.7);
+}
+function istBildschirmfoto(datei, b, h) {
+  if (!/png/i.test(datei.type)) return false;
+  const kurz = Math.min(b, h), lang = Math.max(b, h);
+  const s = [screen.width * devicePixelRatio, screen.height * devicePixelRatio];
+  return (Math.min(...s) === kurz && Math.max(...s) === lang) || lang / kurz > 2.0;
+}
+
+async function analysiere(dateien) {
+  F.laeuft = true; F.eintraege = []; F.gruppen = []; F.auswahl = new Set();
+  const n = dateien.length;
+  for (let i = 0; i < n; i++) {
+    const d = dateien[i];
+    F.status = `${i + 1} von ${n} angesehen …`; F.fortschritt = (i + 1) / n; zeichneFortschritt();
+    const e = { id: i, datei: d, name: d.name, groesse: d.size, datum: new Date(d.lastModified), video: d.type.startsWith("video") };
+    try {
+      if (!e.video) {
+        const kopf = await d.slice(0, 256 * 1024).arrayBuffer();
+        e.datum = exifDatum(kopf) || e.datum;
+        const bild = await createImageBitmap(d);
+        e.b = bild.width; e.h = bild.height;
+        e.hash = dhash(bild); e.schaerfe = schaerfe(bild); e.mini = miniatur(bild);
+        e.screen = istBildschirmfoto(d, e.b, e.h);
+        bild.close && bild.close();
+      }
+    } catch (err) { e.fehler = true; }
+    F.eintraege.push(e);
+    if (i % 5 === 0) await new Promise(r => setTimeout(r, 0));
+  }
+  F.gruppen = gruppiere(F.eintraege);
+  for (const g of F.gruppen) if (g.art !== "alben") for (const e of g.liste) if (e !== g.bestes) F.auswahl.add(e.id);
+  F.laeuft = false;
+  const bilder = F.eintraege.filter(e => !e.video).length;
+  F.status = `${bilder} Fotos und ${n - bilder} Videos angesehen. Es wurde nichts verändert.`;
+  const erste = Object.keys(ARTEN).find(a => F.gruppen.some(g => g.art === a));
+  if (erste) F.art = erste;
+  zeige();
+}
+
+function bestes(l) { return l.reduce((a, b) => ((b.schaerfe || 0) * (b.b * b.h || 1) > (a.schaerfe || 0) * (a.b * a.h || 1) ? b : a)); }
+
+function gruppiere(alle) {
+  const bilder = alle.filter(e => !e.video && e.hash).sort((a, b) => a.datum - b.datum);
+  const out = [], benutzt = new Set();
+  // Doppelt: gleicher Bildinhalt in gleicher Größe, egal wann
+  for (let i = 0; i < bilder.length; i++) {
+    const a = bilder[i]; if (benutzt.has(a.id)) continue;
+    const l = [a];
+    for (let j = i + 1; j < bilder.length; j++) {
+      const b = bilder[j];
+      if (!benutzt.has(b.id) && a.b === b.b && a.h === b.h && hamming(a.hash, b.hash) <= 2) l.push(b);
+    }
+    if (l.length > 1) { l.forEach(e => benutzt.add(e.id)); out.push({ art: "doppelt", titel: `${l.length} gleiche Fotos`, liste: l, bestes: bestes(l) }); }
+  }
+  // Ähnlich: Serien innerhalb von 2 Minuten
+  for (let i = 0; i < bilder.length; i++) {
+    const a = bilder[i]; if (benutzt.has(a.id) || a.screen) continue;
+    const l = [a];
+    for (let j = i + 1; j < bilder.length && bilder[j].datum - a.datum <= 120000; j++) {
+      const b = bilder[j];
+      if (!benutzt.has(b.id) && !b.screen && hamming(a.hash, b.hash) <= 12) l.push(b);
+    }
+    if (l.length > 1) { l.forEach(e => benutzt.add(e.id)); out.push({ art: "aehnlich", titel: `${l.length} ähnliche Fotos`, liste: l, bestes: bestes(l) }); }
+  }
+  const sc = bilder.filter(e => e.screen);
+  if (sc.length) out.push({ art: "screenshots", titel: sc.length === 1 ? "1 Bildschirmfoto" : `${sc.length} Bildschirmfotos`, liste: sc });
+  const un = bilder.filter(e => !e.screen && e.schaerfe < 40);
+  if (un.length) out.push({ art: "unscharf", titel: un.length === 1 ? "1 vermutlich unscharfes Foto" : `${un.length} vermutlich unscharfe Fotos`, liste: un });
+  const vi = alle.filter(e => e.video && e.groesse >= 300e6).sort((a, b) => b.groesse - a.groesse);
+  if (vi.length) out.push({ art: "videos", titel: vi.length === 1 ? "1 großes Video" : `${vi.length} große Videos`, liste: vi });
+  // Albumvorschläge: ab 15 Fotos, höchstens 8 Stunden Pause
+  const mitDatum = alle.filter(e => !e.screen).sort((a, b) => a.datum - b.datum);
+  let akt = [];
+  const ab = () => {
+    if (akt.length >= 15) {
+      const v = akt[0].datum, bis = akt[akt.length - 1].datum, t = x => x.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+      out.push({ art: "alben", titel: v.toDateString() === bis.toDateString() ? t(v) : `${t(v)} bis ${t(bis)}`, liste: akt });
+    }
+    akt = [];
+  };
+  for (const e of mitDatum) { if (akt.length && e.datum - akt[akt.length - 1].datum > 8 * 3600000) ab(); akt.push(e); }
+  ab();
+  return out;
+}
+
+/* ---------- Teilen (Für den Mac, In Fotos sichern) ---------- */
+async function teilen(dateien, ziel) {
+  if (!dateien.length) return "Bitte zuerst etwas auswählen.";
+  if (!navigator.canShare || !navigator.canShare({ files: dateien })) return "Teilen geht auf dem iPhone in Safari. In diesem Browser leider nicht.";
+  try { await navigator.share({ files: dateien, title: ziel }); return "Geteilt."; }
+  catch (e) { return e.name === "AbortError" ? null : "Teilen hat nicht geklappt: " + e.message; }
+}
+
+/* ---------- Oberfläche ---------- */
+let reiter = "fotos", meldung = null;
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { reiter = b.dataset.reiter; meldung = null; zeige(); });
+
+function zeige() {
+  const l = B.liste();
+  $("#nav").classList.toggle("versteckt", !(l.length && B.angemeldet()));
+  if (!l.length) return ersterStart();
+  if (!B.angemeldet()) return anmeldung();
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("an", b.dataset.reiter === reiter));
+  ({ fotos: seiteFotos, mac: seiteMac, tipps: seiteTipps, benutzer: seiteBenutzer })[reiter]();
+  if (!bleiben) window.scrollTo(0, 0);
+  bleiben = false;
+}
+let bleiben = false;
+
+function kopf(titel, text) { return `<img class="symbol" src="../a-512.png" alt=""><h1>${titel}</h1><div class="leise">${text}</div>`; }
+
+function ersterStart() {
+  app.innerHTML = kopf("Willkommen", "Lege einen Benutzer mit Passwort an. Er gilt nur auf diesem iPhone.") + `
+  <div class="karte">
+    <label>Dein Name</label><input type="text" id="n" autocomplete="username" autocapitalize="words">
+    <label>Passwort (mindestens 6 Zeichen)</label><input type="password" id="p1" autocomplete="new-password">
+    <label>Passwort wiederholen</label><input type="password" id="p2" autocomplete="new-password">
+    <div class="fehler" id="f"></div>
+    <button id="los">Benutzer anlegen</button>
+  </div>`;
+  $("#los").onclick = async () => {
+    $("#los").disabled = true;
+    const f = await B.anlegen($("#n").value, $("#p1").value, $("#p2").value);
+    $("#los").disabled = false;
+    if (f) { $("#f").textContent = f; return; }
+    B.anmelden($("#n").value.trim()); zeige();
+  };
+}
+
+function anmeldung() {
+  const l = B.liste();
+  app.innerHTML = kopf("Mein digitaler Aufräumer", "Bitte melde dich an.") + `
+  <div class="karte">
+    <label>Name</label><input type="text" id="n" autocomplete="username" value="${l.length === 1 ? esc(l[0].name) : ""}">
+    <label>Passwort</label><input type="password" id="p" autocomplete="current-password">
+    <div class="fehler" id="f"></div>
+    <button id="los">Anmelden</button>
+  </div>
+  <p class="leise klein">Passwort vergessen? Ein anderer Benutzer kann dir unter „Benutzer“ ein neues geben.</p>`;
+  const los = async () => {
+    $("#los").disabled = true;
+    const name = await B.pruefen($("#n").value, $("#p").value);
+    $("#los").disabled = false;
+    if (!name) { $("#f").textContent = "Name oder Passwort stimmt nicht."; $("#p").value = ""; return; }
+    B.anmelden(name); zeige();
+  };
+  $("#los").onclick = los;
+  $("#p").onkeydown = e => { if (e.key === "Enter") los(); };
+}
+
+function zeichneFortschritt() {
+  const p = $("#fortschritt"), s = $("#status");
+  if (p) p.value = F.fortschritt || 0;
+  if (s) s.textContent = F.status;
+}
+
+function seiteFotos() {
+  const gr = F.gruppen.filter(g => g.art === F.art);
+  app.innerHTML = `<h1>Fotos prüfen</h1>
+  <div class="leise">Findet doppelte, ähnliche und unscharfe Fotos, Bildschirmfotos und große Videos. Alles bleibt auf deinem iPhone. Gelöscht wird nichts.</div>
+  <div class="karte">
+    <button id="wahl" ${F.laeuft ? "disabled" : ""}>Fotos auswählen und prüfen</button>
+    <div class="leise klein" style="margin-top:8px">Tipp: In der Auswahl oben auf „Fotos“ tippen und mit einem Finger über viele Bilder wischen, um mehrere auf einmal auszuwählen.</div>
+    ${F.laeuft || F.status ? `<progress id="fortschritt" max="1" value="${F.fortschritt || 0}"></progress><div class="leise" id="status">${esc(F.status)}</div>` : ""}
+  </div>
+  ${meldung ? `<div class="ok">${esc(meldung)}</div>` : ""}
+  ${F.gruppen.length ? `<div class="chips">${Object.entries(ARTEN).map(([k, [t]]) => {
+      const anz = F.gruppen.filter(g => g.art === k).reduce((s, g) => s + g.liste.length, 0);
+      return `<button class="chip ${k === F.art ? "an" : ""}" data-art="${k}">${t} (${anz})</button>`;
+    }).join("")}</div>
+  <p class="leise">${ARTEN[F.art][1]}</p>
+  ${gr.length ? "" : `<div class="karte leise">Hier gibt es nichts zu tun.</div>`}
+  ${gr.map((g, gi) => `<div class="karte"><h2>${esc(g.titel)}</h2><div class="raster">${g.liste.slice(0, 60).map(e => `
+      <div class="bild ${F.auswahl.has(e.id) ? "aus" : ""}" data-id="${e.id}">
+        ${e.mini ? `<img src="${e.mini}" alt="">` : `<div style="padding:10px;font-size:12px">${esc(e.name)}<br>${(e.groesse / 1e6).toFixed(0)} MB</div>`}
+        <div class="haken"></div>
+        ${g.bestes === e ? `<div class="stern">★ Behalten</div>` : `<div class="zeit">${e.datum.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>`}
+      </div>`).join("")}</div>
+      ${g.liste.length > 60 ? `<div class="leise klein">… und ${g.liste.length - 60} weitere</div>` : ""}
+      ${g.art === "alben"
+        ? `<p class="leise klein">So machst du ein Album: In der Fotos-App „Auswählen“, die Fotos vom ${esc(g.titel)} markieren, dann Teilen › „Zu Album hinzufügen“.</p>`
+        : `<p class="leise klein">Löschen geht nur in der Fotos-App, damit nichts aus Versehen verschwindet. Datum und Uhrzeit unter jedem Bild helfen beim Wiederfinden.</p>`}
+      <button class="gelb" data-teilen="${gi}">Ausgewählte für den Mac teilen</button>
+    </div>`).join("")}` : ""}`;
+  $("#wahl").onclick = () => $("#fotoWahl").click();
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => { F.art = c.dataset.art; meldung = null; bleiben = true; zeige(); });
+  document.querySelectorAll(".bild").forEach(b => b.onclick = () => {
+    const id = +b.dataset.id; F.auswahl.has(id) ? F.auswahl.delete(id) : F.auswahl.add(id); b.classList.toggle("aus");
+  });
+  document.querySelectorAll("[data-teilen]").forEach(b => b.onclick = async () => {
+    const g = gr[+b.dataset.teilen];
+    const m = await teilen(g.liste.filter(e => F.auswahl.has(e.id)).map(e => e.datei), "Für den Mac");
+    if (m) { meldung = m; zeige(); }
+  });
+}
+$("#fotoWahl").onchange = e => { const d = [...e.target.files]; e.target.value = ""; if (d.length) { F.status = "Wird vorbereitet …"; zeige(); analysiere(d); } };
+
+function seiteMac() {
+  app.innerHTML = `<h1>Für den Mac</h1>
+  <div class="leise">Rechnungen, Dokumente und Fotos vom iPhone zum Aufräumer auf dem Mac schicken.</div>
+  <div class="karte"><h2>Dateien schicken</h2>
+    <button id="d">Dateien oder Fotos auswählen</button>
+    <ol class="leise klein">
+      <li>Dateien auswählen, dann öffnet sich „Teilen“.</li>
+      <li><b>„In Dateien sichern“</b> wählen.</li>
+      <li><b>iCloud Drive › Vom iPhone</b> wählen und sichern. Gibt es den Ordner noch nicht, oben rechts „Neuer Ordner“.</li>
+    </ol>
+    <div class="leise klein">Auf dem Mac gibst du „Vom iPhone“ einmal unter „Ordner freigeben“ frei. Der Aufräumer sortiert die Dateien dann mit Vorschau und deiner Bestätigung ein.</div>
+    ${meldung ? `<div class="ok">${esc(meldung)}</div>` : ""}
+  </div>
+  <div class="karte"><h2>Oder per AirDrop</h2><div class="leise">Im Teilen-Menü deinen Mac antippen. Die Dateien landen dort im Ordner Downloads, den der Aufräumer ebenfalls einsortiert.</div></div>`;
+  $("#d").onclick = () => $("#dateiWahl").click();
+}
+$("#dateiWahl").onchange = async e => { const d = [...e.target.files]; e.target.value = ""; const m = await teilen(d, "Für den Mac"); if (m) { meldung = m; zeige(); } };
+
+function seiteTipps() {
+  app.innerHTML = `<h1>Speicher & Apps</h1>
+  <div class="leise">Apple erlaubt keiner App und keiner Webseite, andere Apps aufzulisten oder zu löschen. So geht es in wenigen Schritten selbst:</div>
+  <div class="karte"><h2>Speicher ansehen</h2><ol>
+    <li><b>Einstellungen › Allgemein › iPhone-Speicher</b> öffnen.</li>
+    <li>Oben siehst du, was wie viel Platz belegt, darunter jede App mit Größe und <b>letzter Nutzung</b>.</li></ol></div>
+  <div class="karte"><h2>Unbenutzte Apps</h2><ol>
+    <li>Im iPhone-Speicher <b>„Unbenutzte Apps auslagern“</b> einschalten. Selten genutzte Apps werden entfernt, ihre Daten bleiben erhalten.</li>
+    <li>Einzelne App antippen: „App auslagern“ (Daten bleiben) oder „App löschen“.</li></ol></div>
+  <div class="karte"><h2>Fotos und Videos</h2><ol>
+    <li>Unter „Fotos“ in dieser App doppelte, unscharfe Bilder und große Videos finden.</li>
+    <li>In der Fotos-App löschen. Gelöschte Fotos liegen noch 30 Tage unter <b>„Zuletzt gelöscht“</b>.</li>
+    <li>Mit <b>Einstellungen › [dein Name] › iCloud › Fotos › „iPhone-Speicher optimieren“</b> liegen die Originale in iCloud und das iPhone behält kleinere Versionen.</li></ol></div>`;
+}
+
+function seiteBenutzer() {
+  const l = B.liste(), ich = B.angemeldet();
+  app.innerHTML = `<h1>Benutzer</h1><div class="leise">Wer die App auf diesem iPhone öffnen darf.</div>
+  <div class="karte">${l.map(b => `<div class="zeile"><b>${esc(b.name)}${b.name === ich ? ' <span class="leise">(du)</span>' : ""}</b>
+    <span><button class="klein rand" data-pw="${esc(b.name)}">Passwort</button>${l.length > 1 ? `<button class="klein gelb" data-weg="${esc(b.name)}">Entfernen</button>` : ""}</span></div>`).join("")}</div>
+  <div class="karte"><h2>Neuer Benutzer</h2>
+    <label>Name</label><input type="text" id="n"><label>Passwort</label><input type="password" id="p1" autocomplete="new-password">
+    <label>Wiederholen</label><input type="password" id="p2" autocomplete="new-password"><div class="fehler" id="f"></div>
+    <button class="rand" id="neu">Anlegen</button></div>
+  <button class="gelb" id="ab">Abmelden</button>
+  <p class="leise klein">Die App meldet dich ab, wenn sie ${SPERRE_MIN} Minuten im Hintergrund war.</p>`;
+  $("#neu").onclick = async () => { const f = await B.anlegen($("#n").value, $("#p1").value, $("#p2").value); if (f) $("#f").textContent = f; else zeige(); };
+  $("#ab").onclick = () => B.abmelden();
+  document.querySelectorAll("[data-weg]").forEach(b => b.onclick = () => {
+    if (!confirm(`„${b.dataset.weg}“ entfernen?`)) return;
+    const f = B.entfernen(b.dataset.weg); if (f) alert(f);
+    if (b.dataset.weg === ich) B.abmelden(); else zeige();
+  });
+  document.querySelectorAll("[data-pw]").forEach(b => b.onclick = async () => {
+    const p1 = prompt(`Neues Passwort für „${b.dataset.pw}“ (mindestens 6 Zeichen):`); if (p1 === null) return;
+    const p2 = prompt("Bitte wiederholen:"); if (p2 === null) return;
+    const f = await B.passwort(b.dataset.pw, p1, p2); alert(f || "Passwort geändert.");
+  });
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+zeige();
+</script>
+</body>
+</html>

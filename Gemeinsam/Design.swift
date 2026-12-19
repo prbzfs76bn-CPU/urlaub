@@ -85,6 +85,7 @@ struct Seitenkopf: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(titel).font(.system(size: 28, weight: .bold)).foregroundStyle(Farbe.text)
+                .accessibilityIdentifier("seitentitel")
             Text(untertitel).font(.system(size: 15)).foregroundStyle(Farbe.textLeise)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

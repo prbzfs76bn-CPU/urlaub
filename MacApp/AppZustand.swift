@@ -40,6 +40,9 @@ final class AppZustand: ObservableObject {
     @Published var meldung: String?
     @Published var protokollStand = 0
     @Published var profil: Profil?
+    /// Übliche Orte und welche davon es gibt – im Hintergrund ermittelt, damit die Oberfläche nie hängt.
+    @Published private(set) var standardorte: [Standardort] = []
+    @Published private(set) var vorhandeneOrte: Set<String> = []
     /// true, wenn eine gespeicherte (evtl. selbst angepasste) Struktur geladen wurde
     private var strukturGeladen = false
 
@@ -49,7 +52,7 @@ final class AppZustand: ObservableObject {
     let protokoll: Protokoll
     private let abbruch = Abbruchschalter()
 
-    static var home: URL { FileManager.default.homeDirectoryForCurrentUser }
+    nonisolated static var home: URL { FileManager.default.homeDirectoryForCurrentUser }
 
     static var appOrdnerURL: URL { Ablage.appOrdner }
 
@@ -60,6 +63,7 @@ final class AppZustand: ObservableObject {
         protokoll = Protokoll(datei: appOrdner.appendingPathComponent("Protokoll.jsonl"))
         zielPfad = Self.home.appendingPathComponent("Documents/Mein Aufräumer").path
         laden()
+        orteAktualisieren()
     }
 
     // MARK: Einstellungen
@@ -96,14 +100,27 @@ final class AppZustand: ObservableObject {
 
     var zielURL: URL { URL(fileURLWithPath: zielPfad, isDirectory: true) }
 
-    static var icloudDrive: URL { home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true) }
+    nonisolated static var icloudDrive: URL { home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true) }
     /// Hierhin legt man auf dem iPhone Dateien („In Dateien sichern“), die der Mac einsortieren soll.
-    static let iphoneEingangName = "Vom iPhone"
-    static var iphoneEingang: URL { icloudDrive.appendingPathComponent(iphoneEingangName, isDirectory: true) }
-    static var hatICloudDrive: Bool { FileManager.default.fileExists(atPath: icloudDrive.path) }
+    nonisolated static let iphoneEingangName = "Vom iPhone"
+    nonisolated static var iphoneEingang: URL { icloudDrive.appendingPathComponent(iphoneEingangName, isDirectory: true) }
+    nonisolated static var hatICloudDrive: Bool { FileManager.default.fileExists(atPath: icloudDrive.path) }
 
-    var standardorte: [Standardort] {
-        let h = Self.home
+    /// Prüft im Hintergrund, welche üblichen Orte es gibt. (Zugriffe auf Ordner wie iCloud Drive
+    /// können dauern oder eine Rückfrage von macOS auslösen – das darf die Oberfläche nie blockieren.)
+    func orteAktualisieren() {
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let orte = Self.ermittleStandardorte()
+            let da = Set(orte.map(\.pfad).filter { FileManager.default.fileExists(atPath: $0) })
+            await MainActor.run {
+                self?.standardorte = orte
+                self?.vorhandeneOrte = da
+            }
+        }
+    }
+
+    nonisolated static func ermittleStandardorte() -> [Standardort] {
+        let h = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
         var orte = [
             Standardort(name: "Schreibtisch", symbol: "menubar.dock.rectangle", pfad: h.appendingPathComponent("Desktop").path, mitUnterordnern: true),
             Standardort(name: "Downloads", symbol: "arrow.down.circle", pfad: h.appendingPathComponent("Downloads").path, mitUnterordnern: true),
@@ -112,10 +129,10 @@ final class AppZustand: ObservableObject {
             Standardort(name: "Filme", symbol: "film", pfad: h.appendingPathComponent("Movies").path, mitUnterordnern: false),
             Standardort(name: "Musik", symbol: "music.note", pfad: h.appendingPathComponent("Music").path, mitUnterordnern: false),
         ]
-        if Self.hatICloudDrive {
+        if hatICloudDrive {
             orte.append(Standardort(name: "iCloud Drive", symbol: "icloud", pfad: Self.icloudDrive.path, mitUnterordnern: false))
-            orte.append(Standardort(name: "Vom iPhone (iCloud Drive › \(Self.iphoneEingangName))", symbol: "iphone.and.arrow.forward",
-                                    pfad: Self.iphoneEingang.path, mitUnterordnern: true))
+            orte.append(Standardort(name: "Vom iPhone (iCloud Drive › \(iphoneEingangName))", symbol: "iphone.and.arrow.forward",
+                                    pfad: iphoneEingang.path, mitUnterordnern: true))
         }
         return orte
     }
@@ -125,7 +142,11 @@ final class AppZustand: ObservableObject {
     func freigeben(_ pfad: String, mitUnterordnern: Bool) {
         // Den Eingangsordner für das iPhone erst anlegen, wenn er freigegeben wird.
         if pfad == Self.iphoneEingang.path {
-            try? FileManager.default.createDirectory(at: Self.iphoneEingang, withIntermediateDirectories: true)
+            let ordner = Self.iphoneEingang
+            Task.detached { [weak self] in
+                try? FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+                await MainActor.run { self?.orteAktualisieren() }
+            }
         }
         freigaben.removeAll { $0.pfad == pfad }
         freigaben.append(Freigabe(pfad: pfad, mitUnterordnern: mitUnterordnern))

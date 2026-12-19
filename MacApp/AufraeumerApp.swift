@@ -29,23 +29,25 @@ struct Hauptansicht: View {
 
     var body: some View {
         NavigationSplitView {
-            List(selection: $z.bereich) {
-                Section("Aufräumen") {
+            // Einfache Knöpfe statt Listen-Auswahl: funktionieren immer, egal was vorher geklickt wurde.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 2) {
+                    abschnitt("Aufräumen")
                     menuePunkt("Übersicht", "house", .start)
                     menuePunkt("Ordner freigeben", "folder.badge.plus", .freigaben)
                     menuePunkt("Ordnerstruktur", "list.bullet.indent", .struktur)
                     menuePunkt("Vorschau & Freigabe", "checklist", .vorschau, zahl: z.eintraege.count)
                     menuePunkt("Protokoll", "clock.arrow.circlepath", .protokoll)
-                }
-                Section("Mac") {
+                    abschnitt("Mac")
                     menuePunkt("Fotos prüfen", "photo.on.rectangle.angled", .fotos)
                     menuePunkt("Speicher & Programme", "internaldrive", .speicher)
-                }
-                Section("Einstellungen") {
+                    abschnitt("Einstellungen")
                     menuePunkt("Benutzer & Namen", "person.2", .benutzer)
                 }
+                .padding(.horizontal, 10)
+                .padding(.top, 34)
             }
-            .listStyle(.sidebar)
+            .background(Farbe.flaeche)
             .safeAreaInset(edge: .bottom) {
                 HStack {
                     Image(systemName: "person.crop.circle").foregroundStyle(Farbe.akzent)
@@ -81,17 +83,35 @@ struct Hauptansicht: View {
         }
     }
 
+    func abschnitt(_ titel: String) -> some View {
+        Text(titel).font(.system(size: 12, weight: .semibold)).foregroundStyle(Farbe.textLeise)
+            .padding(.horizontal, 10).padding(.top, 16).padding(.bottom, 4)
+    }
+
     func menuePunkt(_ titel: String, _ symbol: String, _ b: Bereich, zahl: Int = 0) -> some View {
-        HStack {
-            Label(titel, systemImage: symbol).font(.system(size: 15))
-            Spacer()
-            if zahl > 0 {
-                Text("\(zahl)").font(.caption.bold()).padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(Farbe.akzent.opacity(0.25)))
+        let aktiv = (z.bereich ?? .start) == b
+        return Button {
+            z.bereich = b
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: symbol).frame(width: 22).foregroundStyle(aktiv ? Farbe.hintergrund : Farbe.akzent)
+                Text(titel).lineLimit(1)
+                Spacer(minLength: 4)
+                if zahl > 0 {
+                    Text("\(zahl)").font(.caption.bold()).padding(.horizontal, 7).padding(.vertical, 2)
+                        .background(Capsule().fill(aktiv ? Farbe.hintergrund.opacity(0.25) : Farbe.akzent.opacity(0.25)))
+                }
             }
+            .font(.system(size: 15, weight: aktiv ? .semibold : .regular))
+            .foregroundStyle(aktiv ? Farbe.hintergrund : Farbe.text)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 8).fill(aktiv ? Farbe.akzent : Color.clear))
+            .contentShape(Rectangle())
         }
-        .padding(.vertical, 4)
-        .tag(Optional(b))
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("menue-\(titel)")
     }
 }
 

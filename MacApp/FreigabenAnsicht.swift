@@ -11,6 +11,9 @@ struct FreigabenAnsicht: View {
                            untertitel: "Nur freigegebene Ordner werden untersucht. Beim ersten Zugriff fragt macOS selbst noch einmal nach – bitte „Erlauben“ wählen.")
 
                 Karte(titel: "Übliche Orte", symbol: "folder") {
+                    if z.standardorte.isEmpty {
+                        HStack { ProgressView().controlSize(.small); Text("Ordner werden gesucht …").foregroundStyle(Farbe.textLeise) }
+                    }
                     ForEach(z.standardorte) { ort in
                         OrtZeile(name: ort.name, symbol: ort.symbol, pfad: ort.pfad, empfehlungUnterordner: ort.mitUnterordnern)
                         if ort.id != z.standardorte.last?.id { Divider().overlay(Farbe.linie) }
@@ -26,6 +29,24 @@ struct FreigabenAnsicht: View {
                         .buttonStyle(GrosseSchaltflaeche(gefuellt: false))
                 }
 
+                Karte(titel: "Wie geht es weiter?", symbol: "arrow.right.circle") {
+                    Text(z.freigaben.isEmpty
+                         ? "Gib mindestens einen Ordner frei. Danach geht es hier weiter."
+                         : "\(z.freigaben.count) Ordner freigegeben. Als Nächstes schaut die App nur nach, was darin liegt – verändert wird dabei nichts.")
+                        .foregroundStyle(Farbe.textLeise)
+                    HStack(spacing: 14) {
+                        Button("Weiter: Ordner untersuchen") {
+                            z.bereich = .start
+                            z.analysieren()
+                        }
+                        .buttonStyle(GrosseSchaltflaeche())
+                        .disabled(z.freigaben.isEmpty || z.laeuft)
+                        .accessibilityIdentifier("weiter-untersuchen")
+                        Button("Zur Übersicht") { z.bereich = .start }
+                            .buttonStyle(GrosseSchaltflaeche(gefuellt: false))
+                    }
+                }
+
                 Karte(titel: "Immer geschützt", symbol: "lock.shield") {
                     Text("Systemordner, Programme, die Fotomediathek, ~/Library und Dateien direkt in deinem Benutzerordner werden nie verändert – auch wenn ein übergeordneter Ordner freigegeben ist.")
                         .foregroundStyle(Farbe.textLeise)
@@ -33,6 +54,7 @@ struct FreigabenAnsicht: View {
             }
             .padding(28)
         }
+        .onAppear { z.orteAktualisieren() }
     }
 }
 
@@ -44,7 +66,8 @@ struct OrtZeile: View {
     let empfehlungUnterordner: Bool
 
     var freigabe: Freigabe? { z.freigaben.first { $0.pfad == pfad } }
-    var vorhanden: Bool { FileManager.default.fileExists(atPath: pfad) }
+    /// Im Hintergrund ermittelt (siehe AppZustand.orteAktualisieren). Der iPhone-Eingang wird beim Freigeben angelegt.
+    var vorhanden: Bool { z.vorhandeneOrte.contains(pfad) || pfad == AppZustand.iphoneEingang.path || freigabe != nil }
 
     var body: some View {
         HStack(spacing: 14) {

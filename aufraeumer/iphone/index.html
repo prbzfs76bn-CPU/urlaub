@@ -28,6 +28,7 @@
   button.gelb{background:none;border:1.5px solid var(--ge);color:var(--ge)}
   button.klein{display:inline-block;width:auto;padding:8px 12px;font-size:15px;margin:0 0 0 8px}
   button:disabled{opacity:.4}
+  .zwei{display:flex;gap:10px} .zwei button{margin-top:10px;padding:12px;font-size:16px}
   .fehler{color:var(--ro);margin-top:10px} .ok{color:var(--gr);margin-top:10px}
   .symbol{width:84px;height:84px;border-radius:20px;display:block}
   nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1f2226;border-top:1px solid var(--li);padding-bottom:env(safe-area-inset-bottom)}
@@ -366,8 +367,10 @@ function seiteFotos() {
       return `<button class="chip ${k === F.art ? "an" : ""}" data-art="${k}">${t} (${anz})</button>`;
     }).join("")}</div>
   <p class="leise">${ARTEN[F.art][1]}</p>
-  ${gr.length ? "" : `<div class="karte leise">Hier gibt es nichts zu tun.</div>`}
-  ${gr.map((g, gi) => `<div class="karte"><h2>${esc(g.titel)}</h2><div class="raster">${g.liste.slice(0, 60).map(e => `
+  ${gr.length ? `<div class="zwei"><button class="rand" data-alle="*">Alle auswählen</button><button class="rand" data-keine="*">Keine auswählen</button></div>` : `<div class="karte leise">Hier gibt es nichts zu tun.</div>`}
+  ${gr.map((g, gi) => `<div class="karte"><h2>${esc(g.titel)}</h2>
+      <div class="zwei" style="margin-bottom:10px"><button class="rand" data-alle="${gi}">Alle auswählen</button><button class="rand" data-keine="${gi}">Keine</button></div>
+      <div class="raster">${g.liste.slice(0, 60).map(e => `
       <div class="bild ${F.auswahl.has(e.id) ? "aus" : ""}" data-id="${e.id}">
         ${e.mini ? `<img src="${e.mini}" alt="">` : `<div style="padding:10px;font-size:12px">${esc(e.name)}<br>${(e.groesse / 1e6).toFixed(0)} MB</div>`}
         <div class="haken"></div>
@@ -383,6 +386,15 @@ function seiteFotos() {
   document.querySelectorAll(".chip").forEach(c => c.onclick = () => { F.art = c.dataset.art; meldung = null; bleiben = true; zeige(); });
   document.querySelectorAll(".bild").forEach(b => b.onclick = () => {
     const id = +b.dataset.id; F.auswahl.has(id) ? F.auswahl.delete(id) : F.auswahl.add(id); b.classList.toggle("aus");
+  });
+  const gruppenVon = w => w === "*" ? gr : [gr[+w]];
+  document.querySelectorAll("[data-alle]").forEach(b => b.onclick = () => {
+    for (const g of gruppenVon(b.dataset.alle)) for (const e of g.liste) F.auswahl.add(e.id);
+    bleiben = true; zeige();
+  });
+  document.querySelectorAll("[data-keine]").forEach(b => b.onclick = () => {
+    for (const g of gruppenVon(b.dataset.keine)) for (const e of g.liste) F.auswahl.delete(e.id);
+    bleiben = true; zeige();
   });
   document.querySelectorAll("[data-teilen]").forEach(b => b.onclick = async () => {
     const g = gr[+b.dataset.teilen];

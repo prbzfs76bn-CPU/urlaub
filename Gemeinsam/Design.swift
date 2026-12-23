@@ -115,3 +115,28 @@ enum Format {
         return p.hasPrefix(home) ? "~" + p.dropFirst(home.count) : p
     }
 }
+
+/// „Alle auswählen“ / „Keine auswählen“ – überall, wo man Haken setzt.
+struct AlleKeineKnoepfe: View {
+    var alleText = "Alle auswählen"
+    var keineText = "Keine auswählen"
+    let alle: () -> Void
+    let keine: () -> Void
+
+    var body: some View {
+        #if os(iOS)
+        VStack(alignment: .leading, spacing: 10) { knoepfe }
+        #else
+        HStack(spacing: 12) { knoepfe }
+        #endif
+    }
+
+    @ViewBuilder var knoepfe: some View {
+            Button(action: alle) { Label(alleText, systemImage: "checkmark.circle") }
+                .buttonStyle(GrosseSchaltflaeche(gefuellt: false))
+                .accessibilityIdentifier("alle-auswaehlen")
+            Button(action: keine) { Label(keineText, systemImage: "circle") }
+                .buttonStyle(GrosseSchaltflaeche(farbe: Farbe.textLeise, gefuellt: false))
+                .accessibilityIdentifier("keine-auswaehlen")
+    }
+}

@@ -100,6 +100,11 @@ final class FotoZustand: ObservableObject {
 
     func istAusgewaehlt(_ g: Fotogruppe, _ id: String) -> Bool { auswahl[g.id]?.contains(id) ?? false }
 
+    /// Alle Fotos einer Gruppe auswählen oder keine.
+    func setzeAlle(_ g: Fotogruppe, _ an: Bool) {
+        auswahl[g.id] = an ? Set(g.fotos) : []
+    }
+
     func umschalten(_ g: Fotogruppe, _ id: String) {
         var s = auswahl[g.id] ?? []
         if s.contains(id) { s.remove(id) } else { s.insert(id) }

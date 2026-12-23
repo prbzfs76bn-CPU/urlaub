@@ -27,7 +27,7 @@ struct VorschauAnsicht: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Seitenkopf(titel: "Vorschau & Freigabe",
-                       untertitel: "Nur angehakte Dateien werden einsortiert. Unsichere Vorschläge sind nicht angehakt – bitte prüfen. Gelöscht wird nichts.")
+                       untertitel: "Nur angehakte Dateien werden einsortiert. Unsichere Vorschläge sind nicht angehakt – bitte prüfen. „Alle auswählen“ hakt alle gerade gezeigten Dateien an. Gelöscht wird nichts.")
 
             if z.eintraege.isEmpty {
                 Karte {
@@ -43,8 +43,12 @@ struct VorschauAnsicht: View {
                     }
                     .pickerStyle(.segmented).labelsHidden().frame(maxWidth: 520)
                     Spacer()
-                    Button("Alle sicheren anhaken") { alleSicheren(true) }
-                    Button("Alle abwählen") { alleSicheren(false) }
+                }
+                HStack(spacing: 12) {
+                    AlleKeineKnoepfe(alle: { setze(gefiltert, true) }, keine: { setze(gefiltert, false) })
+                    Button { alleSicheren(true) } label: { Label("Nur sichere", systemImage: "checkmark.shield") }
+                        .buttonStyle(GrosseSchaltflaeche(farbe: Farbe.gruen, gefuellt: false))
+                    Spacer()
                 }
 
                 HSplitView {
@@ -99,9 +103,18 @@ struct VorschauAnsicht: View {
         }
     }
 
+    /// Nur die sicheren Vorschläge anhaken, alle anderen abwählen.
     func alleSicheren(_ an: Bool) {
         for i in z.eintraege.indices where z.eintraege[i].duplikatVon == nil {
-            z.eintraege[i].ausgewaehlt = an ? z.eintraege[i].vorschlag.sicherheit == .hoch || z.eintraege[i].ausgewaehlt : false
+            z.eintraege[i].ausgewaehlt = an && z.eintraege[i].vorschlag.sicherheit == .hoch
+        }
+    }
+
+    /// Hakt alle gerade gezeigten Dateien an oder ab (bereits vorhandene Doppelte bleiben immer liegen).
+    func setze(_ liste: [PlanEintrag], _ an: Bool) {
+        let ids = Set(liste.map(\.id))
+        for i in z.eintraege.indices where ids.contains(z.eintraege[i].id) && z.eintraege[i].duplikatVon == nil {
+            z.eintraege[i].ausgewaehlt = an
         }
     }
 }

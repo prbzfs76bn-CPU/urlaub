@@ -82,6 +82,7 @@ struct GruppenKarte: View {
 
     var body: some View {
         Karte(titel: g.titel, symbol: symbol) {
+            AlleKeineKnoepfe(keineText: "Keine", alle: { f.setzeAlle(g, true) }, keine: { f.setzeAlle(g, false) })
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 8)], spacing: 8) {
                 ForEach(g.fotos.prefix(60), id: \.self) { id in
                     Button { f.umschalten(g, id) } label: {

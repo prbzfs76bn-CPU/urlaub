@@ -128,6 +128,7 @@ struct SpeicherAnsicht: View {
             if s.installer.isEmpty {
                 Text("Keine gefunden.").foregroundStyle(Farbe.textLeise)
             } else {
+                AlleKeineKnoepfe(alle: { installerAuswahl = Set(s.installer.map(\.url.path)) }, keine: { installerAuswahl = [] })
                 ForEach(s.installer, id: \.url) { d in
                     Toggle(isOn: Binding(get: { installerAuswahl.contains(d.url.path) },
                                          set: { if $0 { installerAuswahl.insert(d.url.path) } else { installerAuswahl.remove(d.url.path) } })) {
@@ -197,6 +198,7 @@ struct DeinstallationsBlatt: View {
             Text("„\(d.programm.name)“ deinstallieren").font(.system(size: 22, weight: .bold))
             Text("Diese Teile kämen in den Papierkorb. Aus dem Papierkorb oder über das Protokoll lässt sich alles zurücklegen. Abgewählte Teile bleiben, wo sie sind.")
                 .foregroundStyle(Farbe.textLeise)
+            AlleKeineKnoepfe(alle: { d.auswahl = Set(d.teile) }, keine: { d.auswahl = [] })
             ForEach(d.teile, id: \.self) { u in
                 Toggle(isOn: Binding(get: { d.auswahl.contains(u) },
                                      set: { if $0 { d.auswahl.insert(u) } else { d.auswahl.remove(u) } })) {

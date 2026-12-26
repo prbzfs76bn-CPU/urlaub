@@ -23,7 +23,8 @@ final class AutomatikTests: XCTestCase {
     func testAutomatischAufraeumen() throws {
         let fm = FileManager.default
         let dl = home.appendingPathComponent("Downloads")
-        try fm.copyItem(at: testdatei("Dokument1.docx"), to: dl.appendingPathComponent("Dokument1.docx"))
+        // die Kopie liegt weiter oben und würde sonst zuerst gefunden
+        try fm.copyItem(at: testdatei("Dokument1.docx"), to: dl.appendingPathComponent("Unterordner/../Dokument1.docx"))
         // dieselbe Datei noch einmal unter anderem Namen → doppelt
         try fm.copyItem(at: testdatei("Dokument1.docx"), to: dl.appendingPathComponent("Unterordner/Dokument1 Kopie.docx"))
         try Data("x".utf8).write(to: dl.appendingPathComponent("IMG_0048.pdf"))
@@ -49,7 +50,7 @@ final class AutomatikTests: XCTestCase {
         XCTAssertEqual(erg.papierkorb, 2, "Kopie und Installer")
         XCTAssertTrue(fm.fileExists(atPath: ziel.appendingPathComponent("\(testProfil.firma)/Blumengroßhandel/Rechnungen/2026/2026-12-18_Rechnung_Müller-Gartenbedarf-GmbH.pdf").path))
         XCTAssertTrue(fm.fileExists(atPath: ziel.appendingPathComponent("Unsortiert/scan_unlesbar.pdf").path), "alter Name bleibt")
-        XCTAssertEqual(try fm.contentsOfDirectory(atPath: papierkorb.path).count, 2)
+        XCTAssertEqual(Set(try fm.contentsOfDirectory(atPath: papierkorb.path)), ["Dokument1 Kopie.docx", "setup.dmg"], "die Kopie geht, das Original bleibt")
         XCTAssertEqual(try fm.contentsOfDirectory(atPath: dl.path).filter { !$0.hasPrefix(".") }, ["Unterordner"])
 
         // Zweiter Lauf: nichts mehr zu tun

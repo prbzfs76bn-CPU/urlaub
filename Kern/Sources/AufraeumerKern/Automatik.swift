@@ -37,6 +37,11 @@ public struct Automatik: Sendable {
         self.zielBasis = zielBasis
     }
 
+    static func siehtNachKopieAus(_ url: URL) -> Bool {
+        let n = url.deletingPathExtension().lastPathComponent.lowercased()
+        return n.contains("kopie") || n.contains("copy") || n.range(of: #"[ _-]\(?\d\)?$"#, options: .regularExpression) != nil
+    }
+
     public var unsortiertOrdner: URL { zielBasis.appendingPathComponent(Self.unsortiertName, isDirectory: true) }
 
     /// Räumt alle Einträge des Plans auf und legt zusätzlich die angegebenen Dateien (z. B. alte Installer) in den Papierkorb.
@@ -59,7 +64,12 @@ public struct Automatik: Sendable {
             }
         }
 
-        for e in eintraege {
+        // Originale zuerst: bei doppelten Dateien landet die „Kopie“ im Papierkorb, nicht das Original
+        let reihenfolge = eintraege.enumerated().sorted { a, b in
+            let ka = Self.siehtNachKopieAus(a.element.quelle), kb = Self.siehtNachKopieAus(b.element.quelle)
+            return ka == kb ? a.offset < b.offset : !ka
+        }.map(\.element)
+        for e in reihenfolge {
             i += 1
             fortschritt(i, gesamt)
             guard fm.fileExists(atPath: e.quelle.path) else { continue }

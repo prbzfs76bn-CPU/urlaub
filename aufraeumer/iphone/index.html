@@ -57,7 +57,6 @@
 <nav id="nav" class="versteckt">
   <button data-reiter="fotos"><span>🖼</span>Fotos</button>
   <button data-reiter="mac"><span>💻</span>Für den Mac</button>
-  <button data-reiter="tipps"><span>📱</span>Speicher</button>
   <button data-reiter="benutzer"><span>👥</span>Benutzer</button>
 </nav>
 <input type="file" id="fotoWahl" accept="image/*,video/*" multiple class="versteckt">
@@ -299,7 +298,7 @@ function zeige() {
   if (!l.length) return ersterStart();
   if (!B.angemeldet()) return anmeldung();
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("an", b.dataset.reiter === reiter));
-  ({ fotos: seiteFotos, mac: seiteMac, tipps: seiteTipps, benutzer: seiteBenutzer })[reiter]();
+  ({ fotos: seiteFotos, mac: seiteMac, benutzer: seiteBenutzer })[reiter]();
   if (!bleiben) window.scrollTo(0, 0);
   bleiben = false;
 }
@@ -334,7 +333,7 @@ function anmeldung() {
     <div class="fehler" id="f"></div>
     <button id="los">Anmelden</button>
   </div>
-  <p class="leise klein">Passwort vergessen? Ein anderer Benutzer kann dir unter „Benutzer“ ein neues geben.</p>`;
+`;
   const los = async () => {
     $("#los").disabled = true;
     const name = await B.pruefen($("#n").value, $("#p").value);
@@ -355,10 +354,8 @@ function zeichneFortschritt() {
 function seiteFotos() {
   const gr = F.gruppen.filter(g => g.art === F.art);
   app.innerHTML = `<h1>Fotos prüfen</h1>
-  <div class="leise">Findet doppelte, ähnliche und unscharfe Fotos, Bildschirmfotos und große Videos. Alles bleibt auf deinem iPhone. Gelöscht wird nichts.</div>
   <div class="karte">
-    <button id="wahl" ${F.laeuft ? "disabled" : ""}>Fotos auswählen und prüfen</button>
-    <div class="leise klein" style="margin-top:8px">Tipp: In der Auswahl oben auf „Fotos“ tippen und mit einem Finger über viele Bilder wischen, um mehrere auf einmal auszuwählen.</div>
+    <button id="wahl" ${F.laeuft ? "disabled" : ""}>Fotos aufräumen</button>
     ${F.laeuft || F.status ? `<progress id="fortschritt" max="1" value="${F.fortschritt || 0}"></progress><div class="leise" id="status">${esc(F.status)}</div>` : ""}
   </div>
   ${meldung ? `<div class="ok">${esc(meldung)}</div>` : ""}
@@ -366,7 +363,6 @@ function seiteFotos() {
       const anz = F.gruppen.filter(g => g.art === k).reduce((s, g) => s + g.liste.length, 0);
       return `<button class="chip ${k === F.art ? "an" : ""}" data-art="${k}">${t} (${anz})</button>`;
     }).join("")}</div>
-  <p class="leise">${ARTEN[F.art][1]}</p>
   ${gr.length ? `<div class="zwei"><button class="rand" data-alle="*">Alle auswählen</button><button class="rand" data-keine="*">Keine auswählen</button></div>` : `<div class="karte leise">Hier gibt es nichts zu tun.</div>`}
   ${gr.map((g, gi) => `<div class="karte"><h2>${esc(g.titel)}</h2>
       <div class="zwei" style="margin-bottom:10px"><button class="rand" data-alle="${gi}">Alle auswählen</button><button class="rand" data-keine="${gi}">Keine</button></div>
@@ -377,9 +373,6 @@ function seiteFotos() {
         ${g.bestes === e ? `<div class="stern">★ Behalten</div>` : `<div class="zeit">${e.datum.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>`}
       </div>`).join("")}</div>
       ${g.liste.length > 60 ? `<div class="leise klein">… und ${g.liste.length - 60} weitere</div>` : ""}
-      ${g.art === "alben"
-        ? `<p class="leise klein">So machst du ein Album: In der Fotos-App „Auswählen“, die Fotos vom ${esc(g.titel)} markieren, dann Teilen › „Zu Album hinzufügen“.</p>`
-        : `<p class="leise klein">Löschen geht nur in der Fotos-App, damit nichts aus Versehen verschwindet. Datum und Uhrzeit unter jedem Bild helfen beim Wiederfinden.</p>`}
       <button class="gelb" data-teilen="${gi}">Ausgewählte für den Mac teilen</button>
     </div>`).join("")}` : ""}`;
   $("#wahl").onclick = () => $("#fotoWahl").click();
@@ -406,48 +399,24 @@ $("#fotoWahl").onchange = e => { const d = [...e.target.files]; e.target.value =
 
 function seiteMac() {
   app.innerHTML = `<h1>Für den Mac</h1>
-  <div class="leise">Rechnungen, Dokumente und Fotos vom iPhone zum Aufräumer auf dem Mac schicken.</div>
-  <div class="karte"><h2>Dateien schicken</h2>
-    <button id="d">Dateien oder Fotos auswählen</button>
-    <ol class="leise klein">
-      <li>Dateien auswählen, dann öffnet sich „Teilen“.</li>
-      <li><b>„In Dateien sichern“</b> wählen.</li>
-      <li><b>iCloud Drive › Vom iPhone</b> wählen und sichern. Gibt es den Ordner noch nicht, oben rechts „Neuer Ordner“.</li>
-    </ol>
-    <div class="leise klein">Auf dem Mac gibst du „Vom iPhone“ einmal unter „Ordner freigeben“ frei. Der Aufräumer sortiert die Dateien dann mit Vorschau und deiner Bestätigung ein.</div>
+  <div class="karte">
+    <button id="d">Dateien oder Fotos an den Mac schicken</button>
     ${meldung ? `<div class="ok">${esc(meldung)}</div>` : ""}
-  </div>
-  <div class="karte"><h2>Oder per AirDrop</h2><div class="leise">Im Teilen-Menü deinen Mac antippen. Die Dateien landen dort im Ordner Downloads, den der Aufräumer ebenfalls einsortiert.</div></div>`;
+  </div>`;
   $("#d").onclick = () => $("#dateiWahl").click();
 }
 $("#dateiWahl").onchange = async e => { const d = [...e.target.files]; e.target.value = ""; const m = await teilen(d, "Für den Mac"); if (m) { meldung = m; zeige(); } };
 
-function seiteTipps() {
-  app.innerHTML = `<h1>Speicher & Apps</h1>
-  <div class="leise">Apple erlaubt keiner App und keiner Webseite, andere Apps aufzulisten oder zu löschen. So geht es in wenigen Schritten selbst:</div>
-  <div class="karte"><h2>Speicher ansehen</h2><ol>
-    <li><b>Einstellungen › Allgemein › iPhone-Speicher</b> öffnen.</li>
-    <li>Oben siehst du, was wie viel Platz belegt, darunter jede App mit Größe und <b>letzter Nutzung</b>.</li></ol></div>
-  <div class="karte"><h2>Unbenutzte Apps</h2><ol>
-    <li>Im iPhone-Speicher <b>„Unbenutzte Apps auslagern“</b> einschalten. Selten genutzte Apps werden entfernt, ihre Daten bleiben erhalten.</li>
-    <li>Einzelne App antippen: „App auslagern“ (Daten bleiben) oder „App löschen“.</li></ol></div>
-  <div class="karte"><h2>Fotos und Videos</h2><ol>
-    <li>Unter „Fotos“ in dieser App doppelte, unscharfe Bilder und große Videos finden.</li>
-    <li>In der Fotos-App löschen. Gelöschte Fotos liegen noch 30 Tage unter <b>„Zuletzt gelöscht“</b>.</li>
-    <li>Mit <b>Einstellungen › [dein Name] › iCloud › Fotos › „iPhone-Speicher optimieren“</b> liegen die Originale in iCloud und das iPhone behält kleinere Versionen.</li></ol></div>`;
-}
-
 function seiteBenutzer() {
   const l = B.liste(), ich = B.angemeldet();
-  app.innerHTML = `<h1>Benutzer</h1><div class="leise">Wer die App auf diesem iPhone öffnen darf.</div>
+  app.innerHTML = `<h1>Benutzer</h1>
   <div class="karte">${l.map(b => `<div class="zeile"><b>${esc(b.name)}${b.name === ich ? ' <span class="leise">(du)</span>' : ""}</b>
     <span><button class="klein rand" data-pw="${esc(b.name)}">Passwort</button>${l.length > 1 ? `<button class="klein gelb" data-weg="${esc(b.name)}">Entfernen</button>` : ""}</span></div>`).join("")}</div>
   <div class="karte"><h2>Neuer Benutzer</h2>
     <label>Name</label><input type="text" id="n"><label>Passwort</label><input type="password" id="p1" autocomplete="new-password">
     <label>Wiederholen</label><input type="password" id="p2" autocomplete="new-password"><div class="fehler" id="f"></div>
     <button class="rand" id="neu">Anlegen</button></div>
-  <button class="gelb" id="ab">Abmelden</button>
-  <p class="leise klein">Die App meldet dich ab, wenn sie ${SPERRE_MIN} Minuten im Hintergrund war.</p>`;
+  <button class="gelb" id="ab">Abmelden</button>`;
   $("#neu").onclick = async () => { const f = await B.anlegen($("#n").value, $("#p1").value, $("#p2").value); if (f) $("#f").textContent = f; else zeige(); };
   $("#ab").onclick = () => B.abmelden();
   document.querySelectorAll("[data-weg]").forEach(b => b.onclick = () => {

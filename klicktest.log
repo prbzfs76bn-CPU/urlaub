@@ -1,0 +1,1438 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer -destination platform=macOS -derivedDataPath build-klick CODE_SIGN_IDENTITY=- "-only-testing:OberflaechenTests"
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  AufraeumerKern: /Users/runner/work/urlaub/urlaub/Kern
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:5c183886d077f20358132b48823345b331fb6024, name:My Mac }
+{ platform:macOS, arch:x86_64, id:5c183886d077f20358132b48823345b331fb6024, name:My Mac }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'OberflaechenTests' in project 'MeinDigitalerAufraeumer'
+        ➜ Explicit dependency on target 'MeinDigitalerAufraeumer' in project 'MeinDigitalerAufraeumer'
+    Target 'MeinDigitalerAufraeumer' in project 'MeinDigitalerAufraeumer'
+        ➜ Explicit dependency on target 'AufraeumerKern' in project 'AufraeumerKern'
+    Target 'AufraeumerKern' in project 'AufraeumerKern'
+        ➜ Explicit dependency on target 'AufraeumerKern' in project 'AufraeumerKern'
+    Target 'AufraeumerKern' in project 'AufraeumerKern' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 3f7eef642a389f4665f27cc46176ec48
+Build description path: /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/XCBuildData/3f7eef642a389f4665f27cc46176ec48.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -o /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-create-build-directory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products
+
+CreateBuildDirectory /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-create-build-directory /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-create-build-directory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug
+
+CreateBuildDirectory /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-create-build-directory /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+CreateBuildDirectory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-create-build-directory /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/empty-OberflaechenTests.plist (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/empty-OberflaechenTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer_const_extract_protocols.json (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/ProductTypeInfoPlistAdditions.plist (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_const_extract_protocols.json (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftConstValuesFileList (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.LinkFileList (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-OutputFileMap.json (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyStaticMetadataFileList (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyMetadataFileList (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-project-headers.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-own-target-headers.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-generated-files.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-target-headers.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-non-framework-target-headers.hmap (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/Entitlements.plist (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer-OutputFileMap.json (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftConstValuesFileList (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.LinkFileList (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyStaticMetadataFileList (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyMetadataFileList (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-project-headers.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-own-target-headers.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-generated-files.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-target-headers.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-non-framework-target-headers.hmap (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibPath-normal-arm64.txt (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibInstallName-normal-arm64.txt (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/Entitlements.plist (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_const_extract_protocols.json (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftConstValuesFileList (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.LinkFileList (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-OutputFileMap.json (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.modulemap (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyStaticMetadataFileList (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyMetadataFileList (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    write-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyMetadataFileList
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/GeneratedModuleMaps/AufraeumerKern.modulemap /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.modulemap (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.modulemap /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/GeneratedModuleMaps
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app
+
+SwiftDriver AufraeumerKern normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AufraeumerKern -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -package-name kern -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_const_extract_protocols.json -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-Swift.h -working-directory /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ AufraeumerKern (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+EmitSwiftModule normal arm64 (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Dokumentart.swift,\ Erkennung.swift,\ Fotoanalyse.swift,\ Ordnerstruktur.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dokumentart.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Erkennung.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Fotoanalyse.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Ordnerstruktur.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dokumentart.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Erkennung.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Fotoanalyse.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Ordnerstruktur.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Aufraeumplan.swift,\ Automatik.swift,\ Benutzer.swift,\ Dateiname.swift,\ Dateisuche.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Aufraeumplan.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Automatik.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Benutzer.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dateiname.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dateisuche.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Aufraeumplan.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Automatik.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Benutzer.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dateiname.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Dateisuche.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Protokoll.swift,\ Speicher.swift,\ Textanalyse.swift,\ Textleser.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Protokoll.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Speicher.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Textanalyse.swift /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Textleser.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Protokoll.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Speicher.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Textanalyse.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Kern/Sources/AufraeumerKern/Textleser.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for AufraeumerKern (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+SwiftDriver\ Compilation\ Requirements AufraeumerKern normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AufraeumerKern -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -package-name kern -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_const_extract_protocols.json -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-Swift.h -working-directory /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Protokoll.swift, Speicher.swift, Textanalyse.swift, Textleser.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Dokumentart.swift, Erkennung.swift, Fotoanalyse.swift, Ordnerstruktur.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Aufraeumplan.swift, Automatik.swift, Benutzer.swift, Dateiname.swift, Dateisuche.swift (in target 'AufraeumerKern' from project 'AufraeumerKern')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/GeneratedModuleMaps/AufraeumerKern-Swift.h /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-Swift.h (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-Swift.h -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/GeneratedModuleMaps/AufraeumerKern-Swift.h
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.swiftmodule
+
+SwiftDriver\ Compilation AufraeumerKern normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AufraeumerKern -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -package-name kern -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_const_extract_protocols.json -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern-Swift.h -working-directory /Users/runner/work/urlaub/urlaub/MeinDigitalerAufraeumer.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftdoc (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.abi.json (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftsourceinfo (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Ld /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.o normal (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -r -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.o
+
+ProcessProductPackaging "" /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent
+
+ProcessProductPackagingDER /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent.der (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /usr/bin/derq query -f xml -i /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent.der --raw
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/unthinned (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/urlaub/urlaub/MacApp/Assets.xcassets (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/urlaub/urlaub/MacApp/Assets.xcassets --compile /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist --app-icon AppIcon --enable-on-demand-resources NO --development-region de --target-device mac --minimum-deployment-target 13.0 --platform macosx --bundle-identifier de.adh24.aufraeumer --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources /Users/runner/work/urlaub/urlaub/MacApp/Assets.xcassets (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/urlaub/urlaub/MacApp/Assets.xcassets --compile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --enable-on-demand-resources NO --development-region de --target-device mac --minimum-deployment-target 13.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned/AppIcon.icns
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver MeinDigitalerAufraeumer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aufraeumer -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Aufraeumer (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+EmitSwiftModule normal arm64 (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 Compiling\ SpeicherAnsicht.swift,\ SpeicherZustand.swift,\ StartAnsicht.swift,\ StrukturAnsicht.swift,\ VorschauAnsicht.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/urlaub/urlaub/MacApp/SpeicherAnsicht.swift /Users/runner/work/urlaub/urlaub/MacApp/SpeicherZustand.swift /Users/runner/work/urlaub/urlaub/MacApp/StartAnsicht.swift /Users/runner/work/urlaub/urlaub/MacApp/StrukturAnsicht.swift /Users/runner/work/urlaub/urlaub/MacApp/VorschauAnsicht.swift /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/SpeicherAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/SpeicherZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+/Users/runner/work/urlaub/urlaub/MacApp/SpeicherZustand.swift:37:27: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                guard let self else { return }
+                          ^
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/StartAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/StrukturAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/VorschauAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 Compiling\ Design.swift,\ FotoAnsicht.swift,\ FotoLeser.swift,\ FotoZustand.swift,\ FreigabenAnsicht.swift,\ MacLeser.swift,\ ProtokollAnsicht.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/Design.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoAnsicht.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoLeser.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoZustand.swift /Users/runner/work/urlaub/urlaub/MacApp/FreigabenAnsicht.swift /Users/runner/work/urlaub/urlaub/MacApp/MacLeser.swift /Users/runner/work/urlaub/urlaub/MacApp/ProtokollAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/Design.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoLeser.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/FotoZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/FreigabenAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/MacLeser.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+/Users/runner/work/urlaub/urlaub/MacApp/MacLeser.swift:80:30: warning: 'creationDate' was deprecated in macOS 13.0: Use load(.creationDate) instead
+            if let d = asset.creationDate?.dateValue { return d }
+                             ^
+/Users/runner/work/urlaub/urlaub/MacApp/MacLeser.swift:80:44: warning: 'dateValue' was deprecated in macOS 13.0: Use load(.dateValue) instead
+            if let d = asset.creationDate?.dateValue { return d }
+                                           ^
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/ProtokollAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+LinkAssetCatalog /Users/runner/work/urlaub/urlaub/MacApp/Assets.xcassets (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-linkAssetCatalog --thinned /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources --plist-output /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein digitaler Aufräumer.app/Contents/Resources/AppIcon.icns (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+note: Emplaced /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein digitaler Aufräumer.app/Contents/Resources/Assets.car (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Aufraeumer (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+SwiftDriver\ Compilation\ Requirements MeinDigitalerAufraeumer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aufraeumer -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ Ablage.swift,\ AnmeldeAnsicht.swift,\ Anmeldung.swift,\ AppZustand.swift,\ AufraeumerApp.swift,\ BenutzerAnsicht.swift,\ BenutzerZustand.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/Ablage.swift /Users/runner/work/urlaub/urlaub/MacApp/AnmeldeAnsicht.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/Anmeldung.swift /Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift /Users/runner/work/urlaub/urlaub/MacApp/AufraeumerApp.swift /Users/runner/work/urlaub/urlaub/MacApp/BenutzerAnsicht.swift /Users/runner/work/urlaub/urlaub/Gemeinsam/BenutzerZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/Ablage.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/AnmeldeAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/Anmeldung.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:133:17: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                self?.standardorte = orte
+                ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:134:17: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                self?.vorhandeneOrte = da
+                ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:165:39: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                await MainActor.run { self?.orteAktualisieren() }
+                                      ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:249:17: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                self?.analysen = fertigeListe
+                ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:250:17: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                self?.fertig("\(anzahl) Dateien untersucht. Es wurde nichts verändert.")
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:307:39: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                await MainActor.run { self?.fertig("Aufräumen abgebrochen.") }
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:315:27: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                guard let self else { return }
+                          ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:356:27: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                guard let self else { return }
+                          ^
+/Users/runner/work/urlaub/urlaub/MacApp/AppZustand.swift:377:27: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                guard let self else { return }
+                          ^
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/AufraeumerApp.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/MacApp/BenutzerAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/Gemeinsam/BenutzerZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/Aufraeumer-Swift.h /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer-Swift.h (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer-Swift.h -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/Aufraeumer-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling Ablage.swift, AnmeldeAnsicht.swift, Anmeldung.swift, AppZustand.swift, AufraeumerApp.swift, BenutzerAnsicht.swift, BenutzerZustand.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftdoc (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.abi.json (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftsourceinfo (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Aufraeumer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+ExtractAppIntentsMetadata (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name AufraeumerKern --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 13.0 --bundle-identifier kern.AufraeumerKern --output /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.appintents --target-triple arm64-apple-macos13.0 --binary-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.o --dependency-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern_dependency_info.dat --stringsdata-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftFileList --metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/AufraeumerKern.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 12:54:55.432 appintentsmetadataprocessor[4793:18025] Starting appintentsmetadataprocessor export
+2026-12-26 12:54:55.524 appintentsmetadataprocessor[4793:18025] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftDriverJobDiscovery normal arm64 Compiling SpeicherAnsicht.swift, SpeicherZustand.swift, StartAnsicht.swift, StrukturAnsicht.swift, VorschauAnsicht.swift, GeneratedAssetSymbols.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+ProcessProductPackaging "" /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Entitlements:
+    
+    {
+    "com.apple.application-identifier" = "de.adh24.aufraeumer.klicktest.xctrunner";
+    "com.apple.security.app-sandbox" = 1;
+    "com.apple.security.get-task-allow" = 1;
+    "com.apple.security.network.client" = 1;
+    "com.apple.security.temporary-exception.files.absolute-path.read-only" =     (
+        "/"
+    );
+    "com.apple.security.temporary-exception.mach-lookup.global-name" =     (
+        "com.apple.testmanagerd",
+        "com.apple.dt.testmanagerd.runner",
+        "com.apple.coresymbolicationd",
+        "com.apple.coredevice.version",
+        "com.apple.coredevice.service",
+        "com.apple.remoted"
+    );
+    "com.apple.security.temporary-exception.mach-lookup.local-name" =     (
+        "com.apple.axserver"
+    );
+    "com.apple.security.temporary-exception.sbpl" =     (
+        "(allow hid-control)",
+        "(allow signal)"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent
+
+ProcessProductPackagingDER /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent.der (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /usr/bin/derq query -f xml -i /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent.der --raw
+
+SwiftDriver OberflaechenTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OberflaechenTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OberflaechenTests (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+EmitSwiftModule normal arm64 (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 Compiling\ KlickTests.swift /Users/runner/work/urlaub/urlaub/OberflaechenTests/KlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/OberflaechenTests/KlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftCompile normal arm64 Compiling\ AnhakenTests.swift /Users/runner/work/urlaub/urlaub/OberflaechenTests/AnhakenTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/OberflaechenTests/AnhakenTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Design.swift, FotoAnsicht.swift, FotoLeser.swift, FotoZustand.swift, FreigabenAnsicht.swift, MacLeser.swift, ProtokollAnsicht.swift (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+SwiftCompile normal arm64 Compiling\ AutomatikKlickTests.swift /Users/runner/work/urlaub/urlaub/OberflaechenTests/AutomatikKlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+SwiftCompile normal arm64 /Users/runner/work/urlaub/urlaub/OberflaechenTests/AutomatikKlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OberflaechenTests (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+
+SwiftDriver\ Compilation\ Requirements OberflaechenTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OberflaechenTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AnhakenTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+
+SwiftDriver\ Compilation MeinDigitalerAufraeumer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aufraeumer -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/MeinDigitalerAufraeumer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling KlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/OberflaechenTests-Swift.h /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-Swift.h (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-Swift.h -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/OberflaechenTests-Swift.h
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftdoc (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftdoc /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.abi.json (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.abi.json /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftsourceinfo (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftsourceinfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.o (in target 'AufraeumerKern' from project 'AufraeumerKern')
+    cd /Users/runner/work/urlaub/urlaub/Kern
+    builtin-RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/AufraeumerKern.o
+
+SwiftDriverJobDiscovery normal arm64 Compiling AutomatikKlickTests.swift (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+
+SwiftDriver\ Compilation OberflaechenTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OberflaechenTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/urlaub/urlaub/build-klick/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/urlaub/urlaub/build-klick/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/urlaub/urlaub/build-klick/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-generated-files.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-own-target-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer-0ef034f19189c50edc53e768a62668f8-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests-project-headers.hmap -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/include -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests-Swift.h -working-directory /Users/runner/work/urlaub/urlaub -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/__preview.dylib normal (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -install_name @rpath/MeinDigitalerAufraeumer.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/__preview.dylib
+
+Ld /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib normal (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -filelist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.LinkFileList -install_name @rpath/MeinDigitalerAufraeumer.debug.dylib -Xlinker -rpath -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Aufraeumer.swiftmodule -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/AufraeumerKern.build/Debug/AufraeumerKern.build/Objects-normal/arm64/AufraeumerKern.swiftmodule
+
+ProcessInfoPlistFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Info.plist /Users/runner/work/urlaub/urlaub/Support/Info.plist (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-infoPlistUtility /Users/runner/work/urlaub/urlaub/Support/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/assetcatalog_generated_info.plist -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Info.plist
+
+ConstructStubExecutorLinkFileList /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-ExecutorLinkFileList-normal-arm64.txt (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    construct-stub-executor-link-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+
+Ld /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer normal (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer
+
+CopySwiftLibs /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Frameworks --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/PlugIns --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Aufraeumer --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 13.0 --bundle-identifier de.adh24.aufraeumer --output /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer --dependency-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer_dependency_info.dat --stringsdata-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftFileList --metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Objects-normal/arm64/Mein\ digitaler\ Aufräumer.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 12:55:04.118 appintentsmetadataprocessor[5001:18789] Starting appintentsmetadataprocessor export
+2026-12-26 12:55:04.120 appintentsmetadataprocessor[5001:18789] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/MeinDigitalerAufraeumer.debug.dylib
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/__preview.dylib (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app/Contents/MacOS/__preview.dylib
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/MeinDigitalerAufraeumer.build/Mein\ digitaler\ Aufräumer.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app
+
+RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app
+
+Validate /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-validationUtility /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /usr/bin/touch -c /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app
+
+RegisterWithLaunchServices /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app (in target 'MeinDigitalerAufraeumer' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/Mein\ digitaler\ Aufräumer.app
+
+Ld /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS/OberflaechenTests normal (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.swiftmodule -framework XCTest -lXCTestSwiftSupport -Xlinker -no_adhoc_codesign -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS/OberflaechenTests
+
+ProcessInfoPlistFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Info.plist /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/empty-OberflaechenTests.plist (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-infoPlistUtility /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/empty-OberflaechenTests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Info.plist
+
+CopySwiftLibs /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS/OberflaechenTests --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Frameworks --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/PlugIns --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Extensions --platform macosx --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OberflaechenTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 13.0 --bundle-identifier de.adh24.aufraeumer.klicktest --output /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/MacOS/OberflaechenTests --dependency-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests_dependency_info.dat --stringsdata-file /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftFileList --metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/Objects-normal/arm64/OberflaechenTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 12:55:04.623 appintentsmetadataprocessor[5014:18878] Starting appintentsmetadataprocessor export
+2026-12-26 12:55:04.625 appintentsmetadataprocessor[5014:18878] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopyPlistFile /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/Info.plist (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME OberflaechenTests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER de.adh24.aufraeumer.klicktest.xctrunner --macro-expansion TESTPRODUCTNAME OberflaechenTests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER de.adh24.aufraeumer.klicktest --copy-value UIDeviceFamily /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest/Contents/Info.plist --outdir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/Info.plist
+
+MkDir /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /bin/mkdir -p /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/PkgInfo (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/PkgInfo /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents
+
+CopyAndPreserveArchs /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/MacOS/OberflaechenTests-Runner (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/MacOS/XCTRunner -output /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/MacOS/OberflaechenTests-Runner -extract arm64
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUnit.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUnit.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUnit.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUIAutomation.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUIAutomation.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCUIAutomation.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestSupport.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestSupport.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestSupport.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestCore.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestCore.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTestCore.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTest.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTest.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTest.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/Testing.framework (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/Testing.framework
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/Frameworks/Testing.framework: replacing existing signature
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    builtin-RegisterExecutionPolicyException /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest
+
+Touch /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    /usr/bin/touch -c /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app/Contents/PlugIns/OberflaechenTests.xctest
+
+CodeSign /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app (in target 'OberflaechenTests' from project 'MeinDigitalerAufraeumer')
+    cd /Users/runner/work/urlaub/urlaub
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/urlaub/urlaub/build-klick/Build/Intermediates.noindex/MeinDigitalerAufraeumer.build/Debug/OberflaechenTests.build/OberflaechenTests.xctest.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app
+/Users/runner/work/urlaub/urlaub/build-klick/Build/Products/Debug/OberflaechenTests-Runner.app: replacing existing signature
+
+2026-12-26 12:55:10.552171+0000 OberflaechenTests-Runner[5288:19673] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-26 12:55:11.650.
+Test Suite 'OberflaechenTests.xctest' started at 2026-12-26 12:55:11.650.
+Test Suite 'AnhakenTests' started at 2026-12-26 12:55:11.650.
+Test Case '-[OberflaechenTests.AnhakenTests testAnhakenInDerVorschau]' started.
+    t =     0.00s Start Test at 2026-12-26 12:55:11.651
+    t =     0.86s Set Up
+    t =     0.86s Open de.adh24.aufraeumer
+    t =     0.86s     Launch de.adh24.aufraeumer
+    t =     1.81s         Wait for accessibility to load
+    t =     2.83s         Setting up automation session
+    t =     2.88s         Wait for de.adh24.aufraeumer to idle
+    t =     2.89s Open de.adh24.aufraeumer
+    t =     2.90s     Activate de.adh24.aufraeumer
+    t =     2.91s         Wait for de.adh24.aufraeumer to idle
+    t =     2.92s Waiting 120.0s for Button (First Match) to exist
+    t =     3.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     3.98s         Checking existence of `Button (First Match)`
+    t =     4.40s         Capturing element debug description
+    t =     5.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     5.02s         Checking existence of `Button (First Match)`
+    t =     5.07s         Capturing element debug description
+    t =     5.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     5.99s         Checking existence of `Button (First Match)`
+    t =     6.04s         Capturing element debug description
+    t =     6.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     6.99s         Checking existence of `Button (First Match)`
+    t =     7.04s         Capturing element debug description
+    t =     7.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.98s         Checking existence of `Button (First Match)`
+    t =     8.04s         Capturing element debug description
+    t =     8.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.97s         Checking existence of `Button (First Match)`
+    t =     9.01s         Capturing element debug description
+    t =     9.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.94s         Checking existence of `Button (First Match)`
+    t =     9.97s         Capturing element debug description
+    t =    11.01s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.01s         Checking existence of `Button (First Match)`
+    t =    11.06s         Capturing element debug description
+    t =    11.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.99s         Checking existence of `Button (First Match)`
+    t =    12.04s         Capturing element debug description
+    t =    12.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.96s         Checking existence of `Button (First Match)`
+    t =    13.01s         Capturing element debug description
+    t =    13.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.93s         Checking existence of `Button (First Match)`
+    t =    13.97s         Capturing element debug description
+    t =    15.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.00s         Checking existence of `Button (First Match)`
+    t =    15.04s         Capturing element debug description
+    t =    15.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.97s         Checking existence of `Button (First Match)`
+    t =    16.00s         Capturing element debug description
+    t =    16.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.94s         Checking existence of `Button (First Match)`
+    t =    17.22s         Capturing element debug description
+    t =    17.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.94s         Checking existence of `Button (First Match)`
+    t =    18.00s         Capturing element debug description
+    t =    18.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    18.93s         Checking existence of `Button (First Match)`
+    t =    19.07s         Capturing element debug description
+    t =    20.01s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    20.01s         Checking existence of `Button (First Match)`
+    t =    22.07s Checking existence of `StaticText (First Match)`
+    t =    22.15s Find the StaticText (First Match)
+    t =    22.24s Added attachment named '01-start-7'
+    t =    22.25s Get number of matches for: Descendants matching type CheckBox
+    t =    22.44s Click CheckBox (Element at index 0)
+    t =    22.44s     Wait for de.adh24.aufraeumer to idle
+    t =    22.44s     Find the CheckBox (Element at index 0)
+    t =    22.54s     Check for interrupting elements affecting CheckBox
+    t =    22.57s     Synthesize event
+    t =    22.95s     Wait for de.adh24.aufraeumer to idle
+    t =    23.03s Checking existence of `StaticText (First Match)`
+    t =    23.06s Find the StaticText (First Match)
+    t =    23.11s Added attachment named '02-ersten-abgehakt'
+    t =    23.11s Checking existence of `StaticText (First Match)`
+    t =    23.14s Find the StaticText (First Match)
+    t =    23.20s Click CheckBox (Element at index 0)
+    t =    23.20s     Wait for de.adh24.aufraeumer to idle
+    t =    23.20s     Find the CheckBox (Element at index 0)
+    t =    23.30s     Check for interrupting elements affecting CheckBox
+    t =    23.32s     Synthesize event
+    t =    23.65s     Wait for de.adh24.aufraeumer to idle
+    t =    23.73s Checking existence of `StaticText (First Match)`
+    t =    23.76s Find the StaticText (First Match)
+    t =    23.84s Added attachment named '03-ersten-wieder-angehakt'
+    t =    23.84s Checking existence of `StaticText (First Match)`
+    t =    23.86s Find the StaticText (First Match)
+    t =    23.89s Click CheckBox (Element at index 2)
+    t =    23.89s     Wait for de.adh24.aufraeumer to idle
+    t =    23.89s     Find the CheckBox (Element at index 2)
+    t =    24.01s     Check for interrupting elements affecting CheckBox
+    t =    24.04s     Synthesize event
+    t =    24.38s     Wait for de.adh24.aufraeumer to idle
+    t =    24.45s Checking existence of `StaticText (First Match)`
+    t =    24.49s Find the StaticText (First Match)
+    t =    24.54s Added attachment named '04-dritten-abgehakt'
+    t =    24.55s Checking existence of `StaticText (First Match)`
+    t =    24.59s Find the StaticText (First Match)
+    t =    24.61s Click "keine-auswaehlen" Button
+    t =    24.61s     Wait for de.adh24.aufraeumer to idle
+    t =    24.62s     Find the "keine-auswaehlen" Button
+    t =    24.77s     Check for interrupting elements affecting "keine-auswaehlen" Button
+    t =    24.79s     Synthesize event
+    t =    25.19s     Wait for de.adh24.aufraeumer to idle
+    t =    25.28s Checking existence of `StaticText (First Match)`
+    t =    25.33s Find the StaticText (First Match)
+    t =    25.39s Added attachment named '05-keine'
+    t =    25.40s Checking existence of `StaticText (First Match)`
+    t =    25.42s Find the StaticText (First Match)
+    t =    25.45s Click CheckBox (Element at index 1)
+    t =    25.45s     Wait for de.adh24.aufraeumer to idle
+    t =    25.45s     Find the CheckBox (Element at index 1)
+    t =    25.53s     Check for interrupting elements affecting CheckBox
+    t =    25.56s     Synthesize event
+    t =    25.92s     Wait for de.adh24.aufraeumer to idle
+    t =    25.96s Checking existence of `StaticText (First Match)`
+    t =    26.01s Find the StaticText (First Match)
+    t =    26.06s Added attachment named '06-einen-angehakt'
+    t =    26.06s Checking existence of `StaticText (First Match)`
+    t =    26.10s Find the StaticText (First Match)
+    t =    26.14s Click "alle-auswaehlen" Button
+    t =    26.14s     Wait for de.adh24.aufraeumer to idle
+    t =    26.14s     Find the "alle-auswaehlen" Button
+    t =    26.28s     Check for interrupting elements affecting "alle-auswaehlen" Button
+    t =    26.29s     Synthesize event
+    t =    26.66s     Wait for de.adh24.aufraeumer to idle
+    t =    26.73s Checking existence of `StaticText (First Match)`
+    t =    26.76s Find the StaticText (First Match)
+    t =    26.79s Checking existence of `StaticText (First Match)`
+    t =    26.83s Find the StaticText (First Match)
+    t =    26.88s Added attachment named '07-alle'
+    t =    26.88s Checking existence of `StaticText (First Match)`
+    t =    26.91s Find the StaticText (First Match)
+    t =    26.93s Tear Down
+Test Case '-[OberflaechenTests.AnhakenTests testAnhakenInDerVorschau]' passed (27.184 seconds).
+Test Suite 'AnhakenTests' passed at 2026-12-26 12:55:38.836.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.184 (27.185) seconds
+Test Suite 'AutomatikKlickTests' started at 2026-12-26 12:55:38.838.
+Test Case '-[OberflaechenTests.AutomatikKlickTests testAutomatischAufraeumen]' started.
+    t =     0.00s Start Test at 2026-12-26 12:55:38.838
+    t =     0.09s Set Up
+    t =     0.09s Open de.adh24.aufraeumer
+    t =     0.09s     Launch de.adh24.aufraeumer
+    t =     0.10s         Terminate de.adh24.aufraeumer:5410
+    t =     1.65s         Wait for accessibility to load
+    t =     2.24s         Setting up automation session
+    t =     2.27s         Wait for de.adh24.aufraeumer to idle
+    t =     2.27s Open de.adh24.aufraeumer
+    t =     2.27s     Activate de.adh24.aufraeumer
+    t =     2.27s         Wait for de.adh24.aufraeumer to idle
+    t =     2.27s Waiting 120.0s for "automatik-schalter" Any to exist
+    t =     3.30s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     3.30s         Checking existence of `"automatik-schalter" Any`
+    t =     3.62s         Capturing element debug description
+    t =     4.28s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     4.28s         Checking existence of `"automatik-schalter" Any`
+    t =     4.47s         Capturing element debug description
+    t =     5.30s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     5.30s         Checking existence of `"automatik-schalter" Any`
+    t =     5.36s         Capturing element debug description
+    t =     6.28s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     6.28s         Checking existence of `"automatik-schalter" Any`
+    t =     6.36s         Capturing element debug description
+    t =     7.28s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     7.29s         Checking existence of `"automatik-schalter" Any`
+    t =     7.34s         Capturing element debug description
+    t =     8.37s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     8.37s         Checking existence of `"automatik-schalter" Any`
+    t =     8.42s         Capturing element debug description
+    t =     9.34s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =     9.35s         Checking existence of `"automatik-schalter" Any`
+    t =     9.42s         Capturing element debug description
+    t =    10.35s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    10.35s         Checking existence of `"automatik-schalter" Any`
+    t =    10.40s         Capturing element debug description
+    t =    11.33s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    11.33s         Checking existence of `"automatik-schalter" Any`
+    t =    11.39s         Capturing element debug description
+    t =    12.30s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    12.30s         Checking existence of `"automatik-schalter" Any`
+    t =    12.35s         Capturing element debug description
+    t =    13.28s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    13.28s         Checking existence of `"automatik-schalter" Any`
+    t =    13.34s         Capturing element debug description
+    t =    14.36s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    14.36s         Checking existence of `"automatik-schalter" Any`
+    t =    14.42s         Capturing element debug description
+    t =    15.35s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-schalter" Any`
+    t =    15.35s         Checking existence of `"automatik-schalter" Any`
+    t =    17.47s Checking existence of `"fotos-mit" Any`
+    t =    17.55s Find the "fotos-mit" Any
+    t =    17.64s Click "fotos-mit" CheckBox
+    t =    17.64s     Wait for de.adh24.aufraeumer to idle
+    t =    17.65s     Find the "fotos-mit" CheckBox
+    t =    17.72s     Check for interrupting elements affecting "fotos-mit" CheckBox
+    t =    17.73s     Synthesize event
+    t =    18.08s     Wait for de.adh24.aufraeumer to idle
+    t =    18.11s Added attachment named '01-vorher'
+    t =    18.11s Click "automatik-schalter" Any
+    t =    18.11s     Wait for de.adh24.aufraeumer to idle
+    t =    18.11s     Find the "automatik-schalter" Any
+    t =    18.19s     Check for interrupting elements affecting "automatik-schalter" Switch
+    t =    18.21s     Synthesize event
+    t =    18.53s     Wait for de.adh24.aufraeumer to idle
+    t =    18.53s Waiting 10.0s for "Ja, automatisch aufräumen" Button to exist
+    t =    19.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Ja, automatisch aufräumen" Button`
+    t =    19.56s         Checking existence of `"Ja, automatisch aufräumen" Button`
+    t =    19.63s Added attachment named '02-rueckfrage'
+    t =    19.64s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =    19.64s     Wait for de.adh24.aufraeumer to idle
+    t =    19.64s     Find the Target Application 'de.adh24.aufraeumer'
+    t =    19.69s     Check for interrupting elements affecting "Mein digitaler Aufräumer" Application
+    t =    19.69s     Synthesize event
+    t =    19.84s     Wait for de.adh24.aufraeumer to idle
+    t =    19.84s Waiting 180.0s for "automatik-ergebnis" Any to exist
+    t =    20.87s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-ergebnis" Any`
+    t =    20.88s         Checking existence of `"automatik-ergebnis" Any`
+    t =    20.99s         Capturing element debug description
+    t =    21.93s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-ergebnis" Any`
+    t =    21.93s         Checking existence of `"automatik-ergebnis" Any`
+    t =    22.03s         Capturing element debug description
+    t =    22.85s     Checking `Expect predicate `existsNoRetry == 1` for object "automatik-ergebnis" Any`
+    t =    22.85s         Checking existence of `"automatik-ergebnis" Any`
+    t =    22.96s Added attachment named '03-ergebnis'
+    t =    22.96s Find the "automatik-ergebnis" Any
+    t =    23.05s Find the "automatik-ergebnis" StaticText
+    t =    23.12s Tear Down
+Test Case '-[OberflaechenTests.AutomatikKlickTests testAutomatischAufraeumen]' passed (23.340 seconds).
+Test Suite 'AutomatikKlickTests' passed at 2026-12-26 12:56:02.178.
+	 Executed 1 test, with 0 failures (0 unexpected) in 23.340 (23.341) seconds
+Test Suite 'KlickTests' started at 2026-12-26 12:56:02.178.
+Test Case '-[OberflaechenTests.KlickTests testErsterStartUndAlleMenuepunkte]' started.
+    t =     0.00s Start Test at 2026-12-26 12:56:02.179
+    t =     0.07s Set Up
+    t =     0.07s Open de.adh24.aufraeumer
+    t =     0.07s     Launch de.adh24.aufraeumer
+    t =     0.07s         Terminate de.adh24.aufraeumer:6447
+    t =     1.40s         Wait for accessibility to load
+    t =     1.69s         Setting up automation session
+    t =     1.71s         Wait for de.adh24.aufraeumer to idle
+    t =     1.72s Open de.adh24.aufraeumer
+    t =     1.72s     Activate de.adh24.aufraeumer
+    t =     1.72s         Wait for de.adh24.aufraeumer to idle
+    t =     1.73s Waiting 20.0s for TextField (First Match) to exist
+    t =     2.73s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =     2.74s         Checking existence of `TextField (First Match)`
+    t =     2.80s Waiting 10.0s for TextField (Element at index 0) to exist
+    t =     3.81s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 0)`
+    t =     3.81s         Checking existence of `TextField (Element at index 0)`
+    t =     3.93s Click TextField (Element at index 0)
+    t =     3.93s     Wait for de.adh24.aufraeumer to idle
+    t =     3.93s     Find the TextField (Element at index 0)
+    t =     3.97s     Check for interrupting elements affecting TextField
+    t =     3.99s     Synthesize event
+    t =     4.34s     Wait for de.adh24.aufraeumer to idle
+    t =     4.34s Type 'Testverein e.V.' into TextField at {{205.0, 252.0}, {626.0, 22.0}}
+    t =     4.34s     Wait for de.adh24.aufraeumer to idle
+    t =     4.34s     Find the TextField at {{205.0, 252.0}, {626.0, 22.0}}
+    t =     4.38s     Check for interrupting elements affecting TextField
+    t =     4.40s     Synthesize event
+    t =     4.66s     Wait for de.adh24.aufraeumer to idle
+    t =     4.67s Waiting 10.0s for TextField (Element at index 1) to exist
+    t =     5.69s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =     5.69s         Checking existence of `TextField (Element at index 1)`
+    t =     5.74s Click TextField (Element at index 1)
+    t =     5.74s     Wait for de.adh24.aufraeumer to idle
+    t =     5.74s     Find the TextField (Element at index 1)
+    t =     5.79s     Check for interrupting elements affecting TextField
+    t =     5.80s     Synthesize event
+    t =     6.17s     Wait for de.adh24.aufraeumer to idle
+    t =     6.17s Type 'Firma Test' into TextField at {{205.0, 355.0}, {626.0, 22.0}}
+    t =     6.17s     Wait for de.adh24.aufraeumer to idle
+    t =     6.19s     Find the TextField at {{205.0, 355.0}, {626.0, 22.0}}
+    t =     6.25s     Check for interrupting elements affecting TextField
+    t =     6.28s     Synthesize event
+    t =     6.38s     Wait for de.adh24.aufraeumer to idle
+    t =     6.39s Click "Weiter" Button
+    t =     6.39s     Wait for de.adh24.aufraeumer to idle
+    t =     6.39s     Find the "Weiter" Button
+    t =     6.44s     Check for interrupting elements affecting "Weiter" Button
+    t =     6.48s     Synthesize event
+    t =     6.90s         Scroll element to visible
+    t =     6.90s             Scroll ScrollView (Identity Binding) by dx: 261.00, dy: -405.00
+    t =     6.90s                 Wait for de.adh24.aufraeumer to idle
+    t =     6.90s                 Find the ScrollView (Identity Binding)
+    t =     6.94s                 Check for interrupting elements affecting ScrollView
+    t =     6.94s                 Synthesize event
+    t =     7.25s                 Wait for de.adh24.aufraeumer to idle
+    t =     7.25s         Find the "Weiter" Button
+    t =     7.66s     Wait for de.adh24.aufraeumer to idle
+    t =     7.67s Waiting 10.0s for SecureTextField (First Match) to exist
+    t =     8.69s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =     8.69s         Checking existence of `SecureTextField (First Match)`
+    t =     8.71s Waiting 10.0s for TextField (Element at index 0) to exist
+    t =     9.73s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 0)`
+    t =     9.74s         Checking existence of `TextField (Element at index 0)`
+    t =     9.77s Click TextField (Element at index 0)
+    t =     9.77s     Wait for de.adh24.aufraeumer to idle
+    t =     9.77s     Find the TextField (Element at index 0)
+    t =     9.80s     Check for interrupting elements affecting TextField
+    t =     9.81s     Synthesize event
+    t =    10.13s     Wait for de.adh24.aufraeumer to idle
+    t =    10.14s Type 'Max' into TextField at {{212.0, 280.0}, {626.0, 22.0}}
+    t =    10.14s     Wait for de.adh24.aufraeumer to idle
+    t =    10.14s     Find the TextField at {{212.0, 280.0}, {626.0, 22.0}}
+    t =    10.17s     Check for interrupting elements affecting TextField
+    t =    10.18s     Synthesize event
+    t =    10.23s     Wait for de.adh24.aufraeumer to idle
+    t =    10.23s Waiting 10.0s for SecureTextField (Element at index 0) to exist
+    t =    11.26s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (Element at index 0)`
+    t =    11.26s         Checking existence of `SecureTextField (Element at index 0)`
+    t =    11.31s Click SecureTextField (Element at index 0)
+    t =    11.31s     Wait for de.adh24.aufraeumer to idle
+    t =    11.31s     Find the SecureTextField (Element at index 0)
+    t =    11.35s     Check for interrupting elements affecting SecureTextField
+    t =    11.36s     Synthesize event
+    t =    11.74s     Wait for de.adh24.aufraeumer to idle
+    t =    11.74s Type '<redacted>' into SecureTextField at {{212.0, 359.0}, {626.0, 22.0}}
+    t =    11.74s     Wait for de.adh24.aufraeumer to idle
+    t =    11.75s     Find the SecureTextField at {{212.0, 359.0}, {626.0, 22.0}}
+    t =    11.78s     Check for interrupting elements affecting SecureTextField
+    t =    11.79s     Synthesize event
+    t =    11.89s     Wait for de.adh24.aufraeumer to idle
+    t =    11.89s Waiting 10.0s for SecureTextField (Element at index 1) to exist
+    t =    12.92s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (Element at index 1)`
+    t =    12.92s         Checking existence of `SecureTextField (Element at index 1)`
+    t =    12.96s Click SecureTextField (Element at index 1)
+    t =    12.96s     Wait for de.adh24.aufraeumer to idle
+    t =    12.96s     Find the SecureTextField (Element at index 1)
+    t =    12.99s     Check for interrupting elements affecting SecureTextField
+    t =    13.00s     Synthesize event
+    t =    13.34s     Wait for de.adh24.aufraeumer to idle
+    t =    13.34s Type '<redacted>' into SecureTextField at {{212.0, 460.0}, {626.0, 22.0}}
+    t =    13.34s     Wait for de.adh24.aufraeumer to idle
+    t =    13.34s     Find the SecureTextField at {{212.0, 460.0}, {626.0, 22.0}}
+    t =    13.37s     Check for interrupting elements affecting SecureTextField
+    t =    13.39s     Synthesize event
+    t =    13.42s     Wait for de.adh24.aufraeumer to idle
+    t =    13.43s Click "Benutzer anlegen und starten" Button
+    t =    13.43s     Wait for de.adh24.aufraeumer to idle
+    t =    13.43s     Find the "Benutzer anlegen und starten" Button
+    t =    13.47s     Check for interrupting elements affecting "Benutzer anlegen und starten" Button
+    t =    13.48s     Synthesize event
+    t =    13.80s     Wait for de.adh24.aufraeumer to idle
+    t =    14.83s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    14.83s     Checking existence of `SecureTextField (First Match)`
+    t =    14.83s     Capturing element debug description
+    t =    15.86s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    15.86s     Checking existence of `SecureTextField (First Match)`
+    t =    15.87s     Capturing element debug description
+    t =    16.89s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    16.90s     Checking existence of `SecureTextField (First Match)`
+    t =    16.90s     Capturing element debug description
+    t =    17.84s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    17.84s     Checking existence of `SecureTextField (First Match)`
+    t =    17.85s     Capturing element debug description
+    t =    18.86s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    18.86s     Checking existence of `SecureTextField (First Match)`
+    t =    18.87s     Capturing element debug description
+    t =    19.89s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    19.90s     Checking existence of `SecureTextField (First Match)`
+    t =    19.90s     Capturing element debug description
+    t =    20.82s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    20.82s     Checking existence of `SecureTextField (First Match)`
+    t =    20.83s     Capturing element debug description
+    t =    21.85s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    21.85s     Checking existence of `SecureTextField (First Match)`
+    t =    21.86s     Capturing element debug description
+    t =    22.88s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    22.88s     Checking existence of `SecureTextField (First Match)`
+    t =    22.88s     Capturing element debug description
+    t =    23.81s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    23.81s     Checking existence of `SecureTextField (First Match)`
+    t =    23.82s     Capturing element debug description
+    t =    24.84s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    24.85s     Checking existence of `SecureTextField (First Match)`
+    t =    24.85s     Capturing element debug description
+    t =    25.87s Checking `Expect predicate `exists == 0` for object SecureTextField (First Match)`
+    t =    25.87s     Checking existence of `SecureTextField (First Match)`
+    t =    25.96s Checking existence of `"seitentitel" StaticText`
+    t =    26.03s Find the "seitentitel" StaticText
+    t =    26.08s Find the "seitentitel" StaticText
+    t =    26.21s Added attachment named '01-uebersicht'
+    t =    26.22s Checking existence of `"menue-Ordner freigeben" Any`
+    t =    26.34s Click "menue-Ordner freigeben" Any
+    t =    26.34s     Wait for de.adh24.aufraeumer to idle
+    t =    26.34s     Find the "menue-Ordner freigeben" Any
+    t =    26.45s     Check for interrupting elements affecting "menue-Ordner freigeben" Button
+    t =    26.46s     Synthesize event
+    t =    26.81s     Wait for de.adh24.aufraeumer to idle
+    t =    26.94s Checking existence of `"seitentitel" StaticText`
+    t =    27.06s Find the "seitentitel" StaticText
+    t =    27.13s Find the "seitentitel" StaticText
+    t =    27.23s Added attachment named '02-freigaben'
+    t =    27.23s Waiting 5.0s for "Freigeben" Button to exist
+    t =    28.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Freigeben" Button`
+    t =    28.25s         Checking existence of `"Freigeben" Button`
+    t =    28.30s Click "Freigeben" Button
+    t =    28.30s     Wait for de.adh24.aufraeumer to idle
+    t =    28.30s     Find the "Freigeben" Button
+    t =    28.34s     Check for interrupting elements affecting "Freigeben" Button
+    t =    28.35s     Synthesize event
+    t =    28.72s     Wait for de.adh24.aufraeumer to idle
+    t =    30.78s Added attachment named '03-nach-freigabe'
+    t =    30.78s Checking existence of `"menue-Ordnerstruktur" Any`
+    t =    30.85s Click "menue-Ordnerstruktur" Any
+    t =    30.85s     Wait for de.adh24.aufraeumer to idle
+    t =    30.85s     Find the "menue-Ordnerstruktur" Any
+    t =    30.92s     Check for interrupting elements affecting "menue-Ordnerstruktur" Button
+    t =    30.92s     Synthesize event
+    t =    31.30s     Wait for de.adh24.aufraeumer to idle
+    t =    31.42s Checking existence of `"seitentitel" StaticText`
+    t =    31.48s Find the "seitentitel" StaticText
+    t =    31.52s Find the "seitentitel" StaticText
+    t =    31.60s Added attachment named '04-Ordnerstruktur'
+    t =    31.60s Checking existence of `"menue-Übersicht" Any`
+    t =    31.68s Click "menue-Übersicht" Any
+    t =    31.68s     Wait for de.adh24.aufraeumer to idle
+    t =    31.68s     Find the "menue-Übersicht" Any
+    t =    31.73s     Check for interrupting elements affecting "menue-Übersicht" Button
+    t =    31.74s     Synthesize event
+    t =    32.09s     Wait for de.adh24.aufraeumer to idle
+    t =    32.20s Checking existence of `"seitentitel" StaticText`
+    t =    32.27s Find the "seitentitel" StaticText
+    t =    32.33s Find the "seitentitel" StaticText
+    t =    32.42s Added attachment named '05-Übersicht'
+    t =    32.42s Checking existence of `"menue-Protokoll" Any`
+    t =    32.48s Click "menue-Protokoll" Any
+    t =    32.48s     Wait for de.adh24.aufraeumer to idle
+    t =    32.49s     Find the "menue-Protokoll" Any
+    t =    32.55s     Check for interrupting elements affecting "menue-Protokoll" Button
+    t =    32.56s     Synthesize event
+    t =    32.88s     Wait for de.adh24.aufraeumer to idle
+    t =    32.92s Checking existence of `"seitentitel" StaticText`
+    t =    32.96s Find the "seitentitel" StaticText
+    t =    33.00s Find the "seitentitel" StaticText
+    t =    33.07s Added attachment named '06-Protokoll'
+    t =    33.07s Checking existence of `"menue-Benutzer & Namen" Any`
+    t =    33.12s Click "menue-Benutzer & Namen" Any
+    t =    33.12s     Wait for de.adh24.aufraeumer to idle
+    t =    33.12s     Find the "menue-Benutzer & Namen" Any
+    t =    33.16s     Check for interrupting elements affecting "menue-Benutzer & Namen" Button
+    t =    33.17s     Synthesize event
+    t =    33.55s     Wait for de.adh24.aufraeumer to idle
+    t =    33.58s Checking existence of `"seitentitel" StaticText`
+    t =    33.65s Find the "seitentitel" StaticText
+    t =    33.70s Find the "seitentitel" StaticText
+    t =    33.79s Added attachment named '07-Benutzer & Namen'
+    t =    33.79s Checking existence of `"menue-Speicher & Programme" Any`
+    t =    33.85s Click "menue-Speicher & Programme" Any
+    t =    33.85s     Wait for de.adh24.aufraeumer to idle
+    t =    33.85s     Find the "menue-Speicher & Programme" Any
+    t =    33.91s     Check for interrupting elements affecting "menue-Speicher & Programme" Button
+    t =    33.92s     Synthesize event
+    t =    34.25s     Wait for de.adh24.aufraeumer to idle
+    t =    34.30s Checking existence of `"seitentitel" StaticText`
+    t =    34.34s Find the "seitentitel" StaticText
+    t =    34.38s Find the "seitentitel" StaticText
+    t =    34.45s Added attachment named '08-Speicher & Programme'
+    t =    34.45s Checking existence of `"menue-Vorschau & Freigabe" Any`
+    t =    34.51s Click "menue-Vorschau & Freigabe" Any
+    t =    34.51s     Wait for de.adh24.aufraeumer to idle
+    t =    34.51s     Find the "menue-Vorschau & Freigabe" Any
+    t =    34.57s     Check for interrupting elements affecting "menue-Vorschau & Freigabe" Button
+    t =    34.58s     Synthesize event
+    t =    34.92s     Wait for de.adh24.aufraeumer to idle
+    t =    34.95s Checking existence of `"seitentitel" StaticText`
+    t =    35.00s Find the "seitentitel" StaticText
+    t =    35.05s Find the "seitentitel" StaticText
+    t =    35.12s Added attachment named '09-Vorschau & Freigabe'
+    t =    35.12s Checking existence of `"menue-Ordner freigeben" Any`
+    t =    35.18s Click "menue-Ordner freigeben" Any
+    t =    35.18s     Wait for de.adh24.aufraeumer to idle
+    t =    35.18s     Find the "menue-Ordner freigeben" Any
+    t =    35.25s     Check for interrupting elements affecting "menue-Ordner freigeben" Button
+    t =    35.26s     Synthesize event
+    t =    35.58s     Wait for de.adh24.aufraeumer to idle
+    t =    35.67s Checking existence of `"seitentitel" StaticText`
+    t =    35.77s Find the "seitentitel" StaticText
+    t =    35.83s Find the "seitentitel" StaticText
+    t =    35.93s Added attachment named '10-Ordner freigeben'
+    t =    35.93s Checking existence of `"weiter-untersuchen" Button`
+    t =    35.99s Click "weiter-untersuchen" Button
+    t =    35.99s     Wait for de.adh24.aufraeumer to idle
+    t =    35.99s     Find the "weiter-untersuchen" Button
+    t =    36.08s     Check for interrupting elements affecting "weiter-untersuchen" Button
+    t =    36.09s     Synthesize event
+    t =    36.61s         Scroll element to visible
+    t =    36.61s             Scroll ScrollView (Identity Binding) by dx: 214.00, dy: -620.50
+    t =    36.61s                 Wait for de.adh24.aufraeumer to idle
+    t =    36.62s                 Find the ScrollView (Identity Binding)
+    t =    36.66s                 Check for interrupting elements affecting ScrollView
+    t =    36.67s                 Synthesize event
+    t =    37.02s                 Wait for de.adh24.aufraeumer to idle
+    t =    37.02s         Find the "weiter-untersuchen" Button
+    t =    37.54s     Wait for de.adh24.aufraeumer to idle
+    t =    37.57s Checking existence of `"seitentitel" StaticText`
+    t =    37.69s Find the "seitentitel" StaticText
+    t =    37.75s Find the "seitentitel" StaticText
+    t =    37.87s Added attachment named '11-weiter'
+    t =    37.87s Tear Down
+Test Case '-[OberflaechenTests.KlickTests testErsterStartUndAlleMenuepunkte]' passed (38.092 seconds).
+Test Suite 'KlickTests' passed at 2026-12-26 12:56:40.271.
+	 Executed 1 test, with 0 failures (0 unexpected) in 38.092 (38.092) seconds
+Test Suite 'OberflaechenTests.xctest' passed at 2026-12-26 12:56:40.272.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 88.616 (88.622) seconds
+Test Suite 'All tests' passed at 2026-12-26 12:56:40.272.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 88.616 (88.622) seconds
+2026-12-26 12:56:40.790 xcodebuild[4019:15433] [MT] IDETestOperationsObserverDebug: 95.869 elapsed -- Testing started completed.
+2026-12-26 12:56:40.790 xcodebuild[4019:15433] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:56:40.790 xcodebuild[4019:15433] [MT] IDETestOperationsObserverDebug: 95.869 sec, +95.869 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/urlaub/urlaub/build-klick/Logs/Test/Test-MeinDigitalerAufraeumer-2026.12.26_12-54-17-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

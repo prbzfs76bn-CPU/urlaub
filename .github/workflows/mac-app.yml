@@ -102,6 +102,7 @@ jobs:
       - name: Klick-Test (bedient die Mac-App wie ein Mensch)
         run: |
           set +e
+          rm -rf ~/Aufraeumer-Beispiele ~/Aufraeumer-Ziel && cp -R Oberflaechentest/Beispiele ~/Aufraeumer-Beispiele
           xcodebuild test -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer \
             -destination 'platform=macOS' -derivedDataPath build-klick CODE_SIGN_IDENTITY=- \
             -only-testing:OberflaechenTests > klicktest.log 2>&1

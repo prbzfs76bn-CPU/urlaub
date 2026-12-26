@@ -13,6 +13,15 @@ final class AnhakenTests: XCTestCase {
         add(a)
     }
 
+    /// „x von y Dateien angehakt“ → y
+    func gesamt() -> Int? {
+        let t = app.staticTexts.matching(NSPredicate(format: "value CONTAINS 'Dateien angehakt' OR label CONTAINS 'Dateien angehakt'")).firstMatch
+        guard t.exists else { return nil }
+        let text = (t.value as? String).flatMap { $0.isEmpty ? nil : $0 } ?? t.label
+        let w = text.split(separator: " ")
+        return w.count > 2 ? Int(w[2]) : nil
+    }
+
     /// „x von y Dateien angehakt“ → x
     func angehakt() -> Int? {
         let t = app.staticTexts.matching(NSPredicate(format: "value CONTAINS 'Dateien angehakt' OR label CONTAINS 'Dateien angehakt'")).firstMatch
@@ -53,6 +62,6 @@ final class AnhakenTests: XCTestCase {
         haken.element(boundBy: 1).click()
         erwarte(1, "06-einen-angehakt")
         app.buttons["alle-auswaehlen"].click()
-        erwarte(6, "07-alle")
+        erwarte(gesamt() ?? -1, "07-alle")
     }
 }

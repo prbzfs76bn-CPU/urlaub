@@ -119,11 +119,15 @@ public struct Ausfuehrung: Sendable {
     public let protokoll: Protokoll
     public var gesperrteWurzeln: [String]
     public var home: URL
+    /// Nur für Tests (und Systeme ohne Papierkorb): statt in den Papierkorb hierhin verschieben.
+    public var ersatzPapierkorb: URL?
 
-    public init(protokoll: Protokoll, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln, home: URL = Geraet.home) {
+    public init(protokoll: Protokoll, gesperrteWurzeln: [String] = Schutz.gesperrteWurzeln, home: URL = Geraet.home,
+                ersatzPapierkorb: URL? = nil) {
         self.protokoll = protokoll
         self.gesperrteWurzeln = gesperrteWurzeln
         self.home = home
+        self.ersatzPapierkorb = ersatzPapierkorb
     }
 
     /// Verschiebt nur ausgewählte Einträge ohne Duplikat. Es wird nichts gelöscht.
@@ -175,6 +179,16 @@ public struct Ausfuehrung: Sendable {
 
     /// Legt eine Datei/App in den Papierkorb (nur macOS). Im Finder ist „Zurücklegen“ möglich.
     public func inPapierkorb(_ url: URL, laufId: UUID = UUID()) throws -> URL {
+        if let ersatz = ersatzPapierkorb {
+            try pruefeFuerPapierkorb(url)
+            let fm = FileManager.default
+            try fm.createDirectory(at: ersatz, withIntermediateDirectories: true)
+            let name = Dateiname.freierName(url.lastPathComponent) { fm.fileExists(atPath: ersatz.appendingPathComponent($0).path) }
+            let nach = ersatz.appendingPathComponent(name)
+            try fm.moveItem(at: url, to: nach)
+            try protokoll.notiere(Bewegung(id: UUID(), laufId: laufId, zeit: Date(), art: .papierkorb, von: url.path, nach: nach.path, rueckgaengig: false))
+            return nach
+        }
         #if os(macOS)
         try pruefeFuerPapierkorb(url)
         var ergebnis: NSURL?

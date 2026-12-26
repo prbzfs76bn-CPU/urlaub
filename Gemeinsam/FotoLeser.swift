@@ -13,7 +13,7 @@ typealias PlattformBild = UIImage
 #endif
 
 /// Liest die Fotos-Mediathek über Apples offizielle Schnittstelle (PhotoKit).
-/// Liest nur und legt höchstens Alben an. Fotos werden nie gelöscht oder verändert.
+/// Löschen geht nur über Apples eigene Rückfrage; gelöschte Fotos liegen 30 Tage unter „Zuletzt gelöscht“.
 enum FotoLeser {
     static func erlaubnis() async -> Bool {
         let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
@@ -89,6 +89,16 @@ enum FotoLeser {
     }
 
     /// Legt ein Album an (oder ergänzt ein vorhandenes gleichen Namens). Die Fotos selbst bleiben unverändert.
+    /// Löscht Fotos über PhotoKit. macOS/iOS fragen dabei selbst einmal nach;
+    /// die Fotos liegen danach 30 Tage im Album „Zuletzt gelöscht“ und lassen sich wiederherstellen.
+    static func loeschen(ids: [String]) async throws {
+        guard !ids.isEmpty else { return }
+        let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
+        try await PHPhotoLibrary.shared().performChanges {
+            PHAssetChangeRequest.deleteAssets(assets)
+        }
+    }
+
     static func album(_ name: String, ids: [String]) async throws {
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
         let o = PHFetchOptions()

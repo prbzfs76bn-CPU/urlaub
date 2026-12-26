@@ -103,6 +103,7 @@ jobs:
         run: |
           set +e
           rm -rf ~/Aufraeumer-Beispiele ~/Aufraeumer-Ziel && cp -R Oberflaechentest/Beispiele ~/Aufraeumer-Beispiele
+          cp ~/Aufraeumer-Beispiele/IMG_2041.jpg "$HOME/Aufraeumer-Beispiele/Unterordner/IMG_2041 Kopie.jpg"
           xcodebuild test -project MeinDigitalerAufraeumer.xcodeproj -scheme MeinDigitalerAufraeumer \
             -destination 'platform=macOS' -derivedDataPath build-klick CODE_SIGN_IDENTITY=- \
             -only-testing:OberflaechenTests > klicktest.log 2>&1
@@ -113,6 +114,7 @@ jobs:
           xcrun xcresulttool export attachments --path build-klick/Logs/Test/*.xcresult --output-path bilder/klicktest > /dev/null 2>&1 || true
           ls bilder/klicktest | head -30
           cp klicktest.log bilder/ 2>/dev/null
+          { echo "== Ziel =="; find ~/Aufraeumer-Ziel -type f | sort; echo "== Blieb liegen =="; find ~/Aufraeumer-Beispiele -type f | sort; echo "== Papierkorb =="; ls ~/.Trash 2>&1; } > bilder/automatik-ergebnis.txt
           exit $status
       - name: Mac-App ausprobieren
         if: always()

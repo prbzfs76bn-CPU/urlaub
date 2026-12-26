@@ -130,7 +130,7 @@ struct Statusleiste: View {
             } else {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Farbe.gruen)
             }
-            Text(z.statusText.isEmpty ? "Bereit. Es wird nichts ohne deine Bestätigung verändert." : z.statusText)
+            Text(z.statusText.isEmpty ? (z.automatik ? "Bereit. Automatisches Aufräumen ist eingeschaltet." : "Bereit. Es wird nichts ohne deine Bestätigung verändert.") : z.statusText)
                 .foregroundStyle(Farbe.text)
                 .lineLimit(1)
             Spacer()

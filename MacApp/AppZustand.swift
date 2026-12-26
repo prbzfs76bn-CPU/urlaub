@@ -1,6 +1,7 @@
 import AppKit
 import AufraeumerKern
 import Foundation
+import ServiceManagement
 import SwiftUI
 
 /// Gespeicherte Einstellungen (in ~/Library/Application Support/Mein digitaler Aufräumer).
@@ -10,6 +11,8 @@ struct Einstellungen: Codable {
     var zielPfad: String
     /// Eigene Namen (Verein, Firma …). Fehlt bei der allerersten Version der Einstellungen.
     var profil: Profil?
+    /// Automatisch aufräumen (vom Benutzer einmal eingeschaltet)
+    var automatik: Bool?
 }
 
 /// Ein Standardort, den man mit einem Klick freigeben kann.
@@ -43,6 +46,12 @@ final class AppZustand: ObservableObject {
     /// Übliche Orte und welche davon es gibt – im Hintergrund ermittelt, damit die Oberfläche nie hängt.
     @Published private(set) var standardorte: [Standardort] = []
     @Published private(set) var vorhandeneOrte: Set<String> = []
+    /// Automatisch aufräumen: beim Start der App und danach alle 30 Minuten
+    @Published private(set) var automatik = false
+    @Published var automatikErgebnis: String?
+    @Published var automatikZeit: Date?
+    private var automatikTask: Task<Void, Never>?
+    static let automatikMinuten: UInt64 = 30
     /// true, wenn eine gespeicherte (evtl. selbst angepasste) Struktur geladen wurde
     private var strukturGeladen = false
 
@@ -64,6 +73,13 @@ final class AppZustand: ObservableObject {
         zielPfad = Self.home.appendingPathComponent("Documents/Mein Aufräumer").path
         laden()
         orteAktualisieren()
+        if automatik {
+            Task { [weak self] in
+                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                self?.automatischAufraeumen()
+            }
+            automatikPlanen()
+        }
     }
 
     // MARK: Einstellungen
@@ -77,6 +93,7 @@ final class AppZustand: ObservableObject {
         struktur = e.struktur
         zielPfad = e.zielPfad
         profil = e.profil
+        automatik = e.automatik ?? false
         strukturGeladen = true
     }
 
@@ -94,7 +111,7 @@ final class AppZustand: ObservableObject {
     }
 
     func speichern() {
-        let e = Einstellungen(freigaben: freigaben, struktur: struktur, zielPfad: zielPfad, profil: profil)
+        let e = Einstellungen(freigaben: freigaben, struktur: struktur, zielPfad: zielPfad, profil: profil, automatik: automatik)
         if let data = try? JSONEncoder().encode(e) { try? data.write(to: einstellungsDatei, options: .atomic) }
     }
 
@@ -235,16 +252,93 @@ final class AppZustand: ObservableObject {
         }
     }
 
-    /// Phase 3/4: Vorschläge erstellen. Verändert nichts.
-    func vorschauErstellen() {
-        guard starte("Dokumente werden gelesen und zugeordnet …") else { return }
-        let plan = Aufraeumplan(
+    func neuerPlan() -> Aufraeumplan {
+        Aufraeumplan(
             zielBasis: zielURL,
             erkennung: Erkennung(struktur: struktur, eigeneNamen: (profil ?? .leer).eigeneNamen),
             textleser: MacTextleser(),
             metadaten: MacMetadaten(),
             suche: Dateisuche(zielOrdner: zielURL)
         )
+    }
+
+    // MARK: Automatisch aufräumen
+
+    func automatikSetzen(_ an: Bool) {
+        automatik = an
+        speichern()
+        automatikPlanen()
+        if an { automatischAufraeumen() }
+    }
+
+    private func automatikPlanen() {
+        automatikTask?.cancel()
+        automatikTask = nil
+        guard automatik else { return }
+        automatikTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: Self.automatikMinuten * 60 * 1_000_000_000)
+                if Task.isCancelled { break }
+                self?.automatischAufraeumen()
+            }
+        }
+    }
+
+    /// Liest alles in den freigegebenen Ordnern und räumt sofort auf (siehe `Automatik`).
+    /// Doppelte und alte Installationsdateien kommen in den Papierkorb – der wird nie geleert.
+    func automatischAufraeumen() {
+        guard !freigaben.isEmpty, profil != nil, starte("Es wird automatisch aufgeräumt …") else { return }
+        let plan = neuerPlan()
+        let liste = freigaben
+        let schalter = abbruch
+        let auto = Automatik(ausfuehrung: Ausfuehrung(protokoll: protokoll), zielBasis: zielURL)
+        Task.detached(priority: .utility) { [weak self] in
+            let eintraege = plan.erstelle(
+                freigaben: liste,
+                fortschritt: { n, url in
+                    if n % 10 == 0 {
+                        let name = url.lastPathComponent
+                        Task { @MainActor in self?.statusText = "Aufräumen: \(n) Dateien gelesen – \(name)" }
+                    }
+                },
+                abbrechen: { schalter.wert }
+            )
+            if schalter.wert {
+                await MainActor.run { self?.fertig("Aufräumen abgebrochen.") }
+                return
+            }
+            let installer = Speicher.alteInstaller(in: liste.map { URL(fileURLWithPath: $0.pfad, isDirectory: true) }).map(\.url)
+            let erg = auto.fuehreAus(eintraege, papierkorb: installer) { i, n in
+                if i % 5 == 0 || i == n { Task { @MainActor in self?.fortschritt = Double(i) / Double(max(n, 1)) } }
+            }
+            await MainActor.run {
+                guard let self else { return }
+                self.eintraege = []
+                self.protokollStand += 1
+                self.automatikErgebnis = erg.zusammenfassung
+                self.automatikZeit = Date()
+                self.fertig(erg.zusammenfassung + (erg.nichtsZuTun ? "" : " Alles lässt sich im Protokoll rückgängig machen."))
+                if let f = erg.fehler.first { self.meldung = "\(Format.pfad(f.datei)): \(f.meldung)" }
+            }
+        }
+    }
+
+    /// Die App beim Anmelden am Mac von selbst öffnen (damit das Aufräumen auch ohne Klick startet).
+    var startetMitMac: Bool { SMAppService.mainApp.status == .enabled }
+
+    func startMitMac(_ an: Bool) {
+        do {
+            if an { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch {
+            meldung = "Automatischer Start ließ sich nicht einstellen: \(error.localizedDescription). Alternativ: Systemeinstellungen › Allgemein › Anmeldeobjekte."
+        }
+        objectWillChange.send()
+    }
+
+    /// Phase 3/4: Vorschläge erstellen. Verändert nichts.
+    func vorschauErstellen() {
+        guard starte("Dokumente werden gelesen und zugeordnet …") else { return }
+        let plan = neuerPlan()
         let liste = freigaben
         let schalter = abbruch
         Task.detached(priority: .userInitiated) { [weak self] in

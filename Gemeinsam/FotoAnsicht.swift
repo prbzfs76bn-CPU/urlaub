@@ -1,8 +1,7 @@
 import AufraeumerKern
 import SwiftUI
 
-/// Fotoprüfung für Mac und iPhone. Gelöscht wird nichts: Vorschläge landen höchstens in einem Album,
-/// in dem du in der Fotos-App selbst entscheidest.
+/// Fotoprüfung für Mac und iPhone: automatisch nach festen Regeln oder von Hand.
 struct FotoAnsicht: View {
     @EnvironmentObject var f: FotoZustand
     /// Auf dem iPhone gibt es zusätzlich „Für den Mac“.
@@ -14,8 +13,26 @@ struct FotoAnsicht: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Seitenkopf(titel: "Fotos prüfen",
-                           untertitel: "Findet doppelte, ähnliche und unscharfe Fotos, Bildschirmfotos, große Videos und schlägt Alben vor. Gelöscht wird nichts.")
-                Karte {
+                           untertitel: "Ein Klick räumt alle Fotos nach deinen Regeln auf. Die Originale der behaltenen Fotos bleiben unverändert.")
+                Karte(titel: "Alle Fotos automatisch aufräumen", symbol: "wand.and.stars") {
+                    Toggle("Doppelte Fotos löschen (das beste bleibt)", isOn: $f.regeln.doppelteLoeschen)
+                    Toggle("Serienbilder: nur das beste behalten", isOn: $f.regeln.serienbilderLoeschen)
+                    Toggle("Unscharfe Fotos löschen", isOn: $f.regeln.unscharfeLoeschen)
+                    Toggle("Bildschirmfotos löschen", isOn: $f.regeln.bildschirmfotosLoeschen)
+                    Toggle("Alben für Ausflüge und Feste anlegen", isOn: $f.regeln.albenAnlegen)
+                    Text("Gelöschte Fotos liegen noch 30 Tage im Album „Zuletzt gelöscht“ der Fotos-App und lassen sich dort wiederherstellen. Apple fragt beim Löschen einmal nach – bitte „Löschen“ bestätigen.")
+                        .font(.system(size: 13)).foregroundStyle(Farbe.textLeise)
+                    Button {
+                        Task { meldung = await f.automatischAufraeumen() }
+                    } label: {
+                        Label("Alle Fotos jetzt aufräumen", systemImage: "sparkles")
+                    }
+                    .buttonStyle(GrosseSchaltflaeche())
+                    .disabled(f.laeuft)
+                    .accessibilityIdentifier("fotos-aufraeumen")
+                }
+                .foregroundStyle(Farbe.text)
+                Karte(titel: "Selbst ansehen", symbol: "eye") {
                     Picker("Zeitraum", selection: $f.zeitraum) {
                         ForEach(FotoZustand.Zeitraum.allCases) { Text($0.rawValue).tag($0) }
                     }

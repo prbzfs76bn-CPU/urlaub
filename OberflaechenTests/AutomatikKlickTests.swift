@@ -26,7 +26,7 @@ final class AutomatikKlickTests: XCTestCase {
         if fotos.exists, (fotos.value as? Int) == 1 || (fotos.value as? String) == "1" { fotos.click() }
         foto("01-vorher")
         schalter.click()
-        let ja = app.buttons["Ja, automatisch aufräumen"]
+        let ja = app.buttons["Ja, automatisch aufräumen"].firstMatch
         XCTAssertTrue(ja.waitForExistence(timeout: 10), "Rückfrage fehlt")
         foto("02-rueckfrage")
         ja.click()

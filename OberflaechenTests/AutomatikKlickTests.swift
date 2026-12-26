@@ -29,7 +29,8 @@ final class AutomatikKlickTests: XCTestCase {
         let ja = app.buttons["Ja, automatisch aufräumen"].firstMatch
         XCTAssertTrue(ja.waitForExistence(timeout: 10), "Rückfrage fehlt")
         foto("02-rueckfrage")
-        ja.click()
+        // Standardknopf der Rückfrage (der Knopf ist auch in der Touch Bar und dort nicht klickbar)
+        app.typeKey(.return, modifierFlags: [])
         let ergebnis = app.descendants(matching: .any)["automatik-ergebnis"]
         XCTAssertTrue(ergebnis.waitForExistence(timeout: 180), "kein Ergebnis")
         foto("03-ergebnis")
